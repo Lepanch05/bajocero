@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fernet Branca y vodka Smirnoff para tu previa. Armá tu pedido y mandalo por WhatsApp.">
+<meta property="og:title" content="Bajo Cero · Fernet y vodka para tu previa">
+<meta property="og:description" content="Fernet Branca $20.000 · Vodka Smirnoff $10.000. Pedí por WhatsApp.">
+<meta name="theme-color" content="#050c0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>Bajo Cero Bebidas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: noche de previa. Header fijo con carrito y sonido, hero con vaso vivo, cinta, botellas con escarcha, armador de vaso, calculadora, combos, pasos, FAQ, carrito lateral con medidor */
+:root{
+  --bg:#050c0a; --bg2:#0b1814; --card:#0f201a; --card2:#142a22; --line:#1d362d;
+  --fg:#f0fbf7; --muted:#8fb0a4; --ice:#8fe3f0; --ice2:#d9f7fb; --amber:#ffb547; --hot:#ff5d2a; --hot2:#ff8a3d;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+button{font-family:var(--body)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+main,header,footer,.hero,.tape{position:relative;z-index:2}
+
+/* Progreso */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ice),var(--hot));z-index:31}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:rgba(5,12,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.8rem;height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:900;font-size:1.05rem;color:var(--fg);text-decoration:none;letter-spacing:.01em}
+.logo .cube{width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,var(--ice2),var(--ice) 55%,#4fb3c4);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12),inset 3px 3px 0 rgba(255,255,255,.5),0 0 18px rgba(143,227,240,.45);transform:rotate(-10deg)}
+.logo i{font-style:normal;color:var(--ice)}
+.nav{display:flex;gap:1.4rem;font-weight:700;font-size:.9rem}
+.nav a{color:var(--muted);text-decoration:none;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ice);transform:scaleX(0);transition:transform .25s}
+.nav a:hover{color:var(--fg)}
+.nav a:hover::after{transform:scaleX(1)}
+@media (max-width:1080px){.nav{display:none}}
+.tools{display:flex;gap:.5rem;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-size:1rem}
+.cartbtn{display:flex;align-items:center;gap:.5rem;background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:.55rem .6rem .55rem 1rem;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
+.cartbtn .n{background:var(--hot);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.75rem;padding:0 6px}
+.cartbtn.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.14) rotate(-3deg)}}
+
+/* Hero */
+.hero{overflow:hidden;padding-block:3.5rem 5.5rem;background:radial-gradient(900px 520px at 82% 18%,rgba(143,227,240,.16),transparent 60%),radial-gradient(700px 500px at 8% 92%,rgba(255,93,42,.14),transparent 60%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spot{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(143,227,240,.13),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:70%;top:40%;transition:left .2s ease-out,top .2s ease-out}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-glass{order:-1;max-width:230px;margin:0 auto}}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:rgba(11,24,20,.8);border-radius:999px;padding:.4rem .9rem;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ice)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(2.5rem,7.6vw,5.4rem);font-weight:900;margin-top:1.3rem;letter-spacing:-.025em;line-height:1}
+.frost{background:linear-gradient(100deg,var(--ice) 0%,#ffffff 25%,var(--ice) 45%,#5fc6d8 70%,var(--ice) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 24px rgba(143,227,240,.35))}
+@keyframes shine{to{background-position:-220% 0}}
+.swapbox{display:inline-block;color:var(--amber);position:relative}
+.swapbox span{display:inline-block;animation:swapIn .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes swapIn{from{opacity:0;transform:translateY(.4em) rotate(4deg)}}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:44ch;margin-top:1.3rem}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.95rem 1.6rem;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s;overflow:hidden;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-hot{background:linear-gradient(135deg,var(--hot2),var(--hot));color:#fff;box-shadow:0 12px 30px -10px rgba(255,93,42,.75)}
+.btn-hot:hover{box-shadow:0 16px 40px -10px rgba(255,93,42,.95)}
+.btn-hot::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-hot:hover::after{transform:translateX(120%)}
+.btn-ghost{background:rgba(255,255,255,.02);color:var(--fg);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ice);color:var(--ice)}
+.btn-light{background:var(--fg);color:var(--bg)}
+.btn-light:hover{background:var(--ice)}
+.btn.done{background:#3ddc84;color:#05140c}
+.stats{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap}
+.stats b{font-family:var(--display);font-size:1.45rem;display:block;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.85rem}
+.hero-glass{position:relative}
+.hero-glass svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+.hero-glass .tag{position:absolute;background:var(--fg);color:var(--bg);font-weight:800;font-size:.8rem;padding:.45rem .8rem;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:nowrap}
+.hero-glass .t1{top:14%;left:-8%;transform:rotate(-6deg)}
+.hero-glass .t2{bottom:16%;right:-6%;transform:rotate(5deg);background:var(--hot);color:#fff}
+@media (max-width:860px){.hero-glass .t1{left:-18%}.hero-glass .t2{right:-18%}}
+
+/* Cinta */
+.tape{background:var(--ice);color:var(--bg);overflow:hidden;transform:rotate(-1.6deg);margin:-1.4rem -12px 0;border-block:3px solid var(--bg)}
+.tape div{display:flex;gap:2rem;white-space:nowrap;padding:.85rem 0;font-family:var(--display);font-weight:900;font-size:1.25rem;animation:tape 26s linear infinite;width:max-content}
+.tape:hover div{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--hot)}
+.head h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:900;margin-top:.5rem;letter-spacing:-.02em}
+.head p{color:var(--muted);max-width:38ch}
+
+/* Productos */
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem}
+.prod{position:relative;border-radius:30px;padding:1.6rem;overflow:hidden;border:1px solid var(--line);transition:transform .25s ease-out;min-width:0;isolation:isolate}
+.prod::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(400px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.09),transparent 45%)}
+.prod.f{background:linear-gradient(160deg,#33200f 0%,#170d06 55%,#0b1814 100%)}
+.prod.v{background:linear-gradient(160deg,#134250 0%,#0b232b 55%,#0b1814 100%)}
+.prod .stage{height:320px;display:grid;place-items:center;position:relative}
+.prod .stage svg.bottle{height:100%;width:auto;filter:drop-shadow(0 28px 22px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
+.prod.v .stage svg.bottle{animation-delay:-3s}
+.prod .glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(55px);opacity:.55}
+.prod.f .glow{background:#ff8a3d}
+.prod.v .glow{background:#8fe3f0}
+.prod .cubes{position:absolute;inset:0;pointer-events:none}
+.prod .cubes span{position:absolute;width:42px;height:42px;border-radius:10px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(143,227,240,.25));border:1.5px solid rgba(255,255,255,.55);box-shadow:inset -4px -4px 0 rgba(0,0,0,.08);animation:float 7s ease-in-out infinite}
+.prod .cubes span:nth-child(1){left:12%;bottom:14%;transform:rotate(-18deg)}
+.prod .cubes span:nth-child(2){right:14%;bottom:24%;width:34px;height:34px;animation-delay:-2s}
+.prod .cubes span:nth-child(3){right:22%;top:10%;width:26px;height:26px;animation-delay:-4s;opacity:.7}
+@keyframes float{50%{translate:0 -12px;rotate:12deg}}
+.badge{position:absolute;top:1.2rem;left:1.2rem;background:var(--fg);color:var(--bg);font-weight:800;font-size:.74rem;padding:.35rem .75rem;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;z-index:2}
+.prod h3{font-size:2.1rem;font-weight:900}
+.prod .sub{color:#c3d9d0;margin-top:.4rem}
+.notes{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.notes span{border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.2);border-radius:999px;padding:.25rem .7rem;font-size:.8rem}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1)}
+.price{font-family:var(--display);font-weight:900;font-size:2rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.price small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:600;display:block;letter-spacing:0}
+.buyctl{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;background:rgba(0,0,0,.35);border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.stepper button{width:44px;height:44px;border:0;background:none;color:var(--fg);font-size:1.3rem;cursor:pointer;border-radius:50%;transition:background .15s}
+.stepper button:hover{background:rgba(255,255,255,.1)}
+.stepper output{min-width:2.4ch;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* Armador */
+.mixer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem;align-items:center;background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line);border-radius:34px;padding:2.6rem;position:relative;overflow:hidden}
+.mixer::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,93,42,.18),transparent 70%);pointer-events:none}
+@media (max-width:860px){.mixer{grid-template-columns:1fr;padding:1.5rem;gap:1.5rem}}
+.mixer .glass{max-width:270px;margin:0 auto;width:100%}
+.mixer .glass svg{width:100%;height:auto;overflow:visible}
+#spoon{transform-origin:100px 20px;transition:transform .2s}
+.stirring #spoon{animation:stir .25s linear 6}
+@keyframes stir{25%{transform:rotate(-8deg) translateX(-10px)}75%{transform:rotate(8deg) translateX(10px)}}
+.ratio{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,7vw,4.2rem);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:1.2rem}
+.ratio span{color:var(--muted);font-weight:500}
+.verdict{font-size:1.25rem;font-weight:800;margin-top:.4rem;min-height:2.4em;color:var(--amber)}
+.range{width:100%;margin-top:1.2rem;height:30px;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--hot) var(--p,30%),var(--line) var(--p,30%))}
+.range::-moz-range-track{height:10px;border-radius:99px;background:var(--line)}
+.range::-moz-range-progress{height:10px;border-radius:99px;background:var(--hot)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:9px;margin-top:-9px;background:linear-gradient(140deg,#fff,var(--ice));border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.5);transform:rotate(12deg)}
+.range::-moz-range-thumb{width:26px;height:26px;border-radius:9px;background:linear-gradient(140deg,#fff,var(--ice));border:2px solid #fff;transform:rotate(12deg)}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:.2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+.chip{border:1.5px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer;transition:.15s}
+.chip:hover,.chip[aria-pressed="true"]{border-color:var(--ice);color:var(--ice);background:rgba(143,227,240,.06)}
+.mixacts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+
+/* Calculadora */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:1.8rem;min-width:0}
+.panel .lab{font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.panel .lab b{font-family:var(--display);font-size:2rem;color:var(--ice);font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;background:var(--bg);padding:.35rem;border-radius:999px;margin-top:.8rem}
+.seg button{border:0;background:none;color:var(--muted);padding:.65rem .3rem;border-radius:999px;font-weight:800;cursor:pointer;font-size:.86rem;transition:.2s}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.people{display:flex;flex-wrap:wrap;gap:3px;margin-top:1rem;min-height:30px}
+.people span{font-size:1.2rem;line-height:1;animation:pop .3s}
+@keyframes pop{from{transform:scale(0)}}
+.q{font-weight:800;margin-top:1.5rem}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding:1rem 1.1rem;border-radius:18px;background:var(--bg);cursor:pointer}
+.toggle input{width:22px;height:22px;accent-color:var(--hot)}
+.result{display:flex;flex-direction:column;gap:.4rem;background:linear-gradient(170deg,#1b130c,var(--card) 60%)}
+.res-row{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.res-row .mini{height:58px;width:auto}
+.res-row b{font-family:var(--display);font-size:2.4rem;font-variant-numeric:tabular-nums}
+.res-row .bars{display:flex;gap:4px;flex-wrap:wrap}
+.res-row .bars i{width:9px;height:22px;border-radius:3px;display:block;animation:pop .25s}
+.res-total{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.fine{color:var(--muted);font-size:.84rem}
+.hint{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.25);color:var(--amber);padding:.7rem .9rem;border-radius:14px;font-weight:700;font-size:.9rem;margin-top:.6rem}
+
+/* Combos */
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem}
+.combo{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0;overflow:hidden}
+.combo:hover{transform:translateY(-8px);border-color:var(--ice);box-shadow:0 24px 40px -20px rgba(143,227,240,.35)}
+.combo .art{height:110px;display:flex;align-items:end;justify-content:center;gap:2px}
+.combo .art svg{height:100%;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5));transition:transform .3s}
+.combo:hover .art svg:nth-child(odd){transform:rotate(-6deg) translateY(-4px)}
+.combo:hover .art svg:nth-child(even){transform:rotate(6deg) translateY(-4px)}
+.combo h3{font-size:1.3rem}
+.combo p{color:var(--muted);font-size:.95rem}
+.combo .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:.6rem}
+.combo .row strong{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.combo.hot{background:linear-gradient(165deg,#43190a,var(--card) 70%);border-color:#62301a}
+.combo .ribbon{position:absolute;top:14px;right:-34px;background:var(--hot);color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:.3rem 2.4rem;transform:rotate(35deg);text-transform:uppercase}
+
+/* Pasos + FAQ */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.2rem;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.5rem}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--ice2),var(--ice));color:var(--bg);font-family:var(--display);font-weight:900;transform:rotate(-8deg)}
+.step h3{font-size:1.15rem;margin-top:1rem}
+.step p{color:var(--muted);margin-top:.4rem}
+.faq{display:grid;gap:.8rem;max-width:780px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.3rem;transition:border-color .2s}
+details[open]{border-color:var(--ice)}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);color:var(--ice);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:.7rem}
+
+.final{position:relative;overflow:hidden;text-align:center;background:linear-gradient(150deg,var(--hot2),var(--hot) 50%,#b8300c);border-radius:34px;padding:4rem 1.5rem;color:#fff}
+.final h2{font-size:clamp(2rem,6vw,3.8rem);font-weight:900;letter-spacing:-.02em;position:relative}
+.final p{margin-top:.8rem;opacity:.92;position:relative}
+.final .btn{background:#fff;color:#1a0b05;margin-top:1.8rem}
+.final .bg{position:absolute;inset:0;opacity:.18;font-size:4rem;line-height:1.3;word-break:break-all;pointer-events:none;user-select:none}
+
+footer{border-top:1px solid var(--line);padding-block:2.5rem calc(2.5rem + 90px);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer strong{color:var(--fg)}
+
+/* Barra móvil */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,24,20,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-top:.8rem;padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.mbar.show{transform:none}
+.mbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.mbar b{font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.mbar small{display:block;color:var(--muted)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--bg2);z-index:41;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(1.4rem + env(safe-area-inset-top,0px)) max(1.4rem,env(safe-area-inset-right,0px)) calc(1.4rem + env(safe-area-inset-bottom,0px)) 1.4rem;border-left:1px solid var(--line)}
+.drawer.open{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center}
+.drawer h2{font-size:1.4rem}
+.lines{flex:1;overflow:auto;margin-top:1.2rem;display:grid;align-content:start;gap:.8rem}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.7rem;animation:slide .3s}
+@keyframes slide{from{opacity:0;transform:translateX(20px)}}
+.line .th{width:56px;height:56px;border-radius:14px;display:grid;place-items:center}
+.line .th svg{height:48px;width:auto}
+.line .nm{font-weight:800}
+.line .pr{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.line .stepper button{width:34px;height:34px;font-size:1.1rem}
+.empty{text-align:center;color:var(--muted);padding:3rem 1rem}
+.empty .em{font-size:3rem}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin-bottom:.4rem}
+.meter .top-row{display:flex;justify-content:space-between;font-weight:800;gap:1rem}
+.meter .top-row b{color:var(--ice);font-variant-numeric:tabular-nums}
+.meter .bar{height:10px;background:var(--bg);border-radius:99px;margin-top:.6rem;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--hot));border-radius:99px;transition:width .5s cubic-bezier(.2,.9,.3,1.2)}
+.meter .nudge{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.8rem;font-size:.88rem;color:var(--amber);font-weight:700}
+.meter .nudge button{padding:.5rem .9rem;font-size:.85rem}
+.sum{border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.8rem}
+.sum .tot{display:flex;justify-content:space-between;align-items:end}
+.sum .tot b{font-family:var(--display);font-size:1.9rem;font-variant-numeric:tabular-nums}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+/* Gate, toast, vuelo, confeti */
+.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#134250,#050c0a 70%);display:grid;place-items:center;padding:1.5rem}
+.gate .box{max-width:430px;text-align:center;display:grid;gap:1.2rem;justify-items:center}
+.gate .bigcube{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#fff,var(--ice) 55%,#4fb3c4);box-shadow:inset -8px -8px 0 rgba(0,0,0,.1),inset 8px 8px 0 rgba(255,255,255,.6),0 0 60px rgba(143,227,240,.5);animation:bob 3s ease-in-out infinite;transform:rotate(-12deg)}
+.gate h2{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:900}
+.gate p{color:var(--muted)}
+.gate .row{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px) scale(.95);background:var(--fg);color:var(--bg);font-weight:800;padding:.8rem 1.25rem;border-radius:999px;z-index:50;opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.fly{position:fixed;z-index:55;width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#fff,var(--ice));border:1.5px solid #fff;pointer-events:none;transition:transform .75s cubic-bezier(.5,-.35,.6,1),opacity .75s}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+
+/* Desafío */
+.game{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem;align-items:center;background:linear-gradient(160deg,#1d1209,var(--bg2) 70%);border:1px solid #3a2414;border-radius:34px;padding:2.6rem;position:relative;overflow:hidden}
+@media (max-width:860px){.game{grid-template-columns:1fr;padding:1.5rem;gap:1.5rem}}
+.game .glass{max-width:270px;margin:0 auto;width:100%;position:relative}
+.game .glass svg{width:100%;height:auto;overflow:visible}
+.game .glass.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+.live{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-variant-numeric:tabular-nums}
+.live div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem;min-width:110px}
+.live b{font-family:var(--display);font-size:1.4rem;display:block}
+.live span{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pours{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.4rem}
+.hold{user-select:none;-webkit-user-select:none;touch-action:none;border:0;border-radius:20px;padding:1.1rem .8rem;font-weight:900;font-family:var(--display);font-size:.95rem;cursor:pointer;color:#fff;transition:transform .1s,box-shadow .2s;display:grid;gap:.2rem;justify-items:center}
+.hold small{font-family:var(--body);font-weight:700;font-size:.75rem;opacity:.8}
+.hold.fer{background:linear-gradient(150deg,#5a3214,#231208)}
+.hold.col{background:linear-gradient(150deg,#b3261e,#5c0f0b)}
+.hold.holding{transform:scale(.95);box-shadow:0 0 0 4px var(--ice)}
+.hold:disabled{opacity:.35;cursor:not-allowed}
+.gameacts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.score{margin-top:1.2rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center}
+.score .big{font-family:var(--display);font-weight:900;font-size:2.8rem;color:var(--amber);font-variant-numeric:tabular-nums;line-height:1}
+.score .big small{font-size:1rem;color:var(--muted)}
+.score strong{display:block;font-size:1.05rem}
+.score p{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+
+/* Frases */
+.phrases{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:1.5rem}
+@media (max-width:860px){.phrases{grid-template-columns:1fr}}
+.quote{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--amber),#ff8a3d 60%,var(--hot));color:#1a0b05;border-radius:30px;padding:2.4rem 2rem;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;cursor:pointer}
+.quote::before{content:"“";position:absolute;right:1rem;top:-2.5rem;font-family:var(--display);font-size:14rem;opacity:.15;line-height:1}
+.quote .who{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.quote h3{font-size:clamp(1.6rem,4.6vw,2.7rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.quote h3.in{animation:qin .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes qin{from{opacity:0;transform:translateY(16px) rotate(-1.5deg) scale(.97)}}
+.quote .acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.quote .btn{background:#1a0b05;color:#fff}
+.quote .btn.alt{background:rgba(26,11,5,.12);color:#1a0b05}
+.bingo{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:1.6rem}
+.bingo h3{font-size:1.1rem}
+.bingo .fine{margin-top:.3rem}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}
+.grid9 button{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font-weight:700;font-size:.72rem;line-height:1.2;padding:.4rem;cursor:pointer;transition:.15s;min-width:0}
+.grid9 button[aria-pressed="true"]{background:var(--ice);color:var(--bg);border-color:var(--ice);transform:rotate(-2deg)}
+.grid9 button.win{background:var(--hot);border-color:var(--hot);color:#fff}
+
+/* Ruleta */
+.ruleta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:34px;padding:2.4rem}
+@media (max-width:860px){.ruleta{grid-template-columns:1fr;padding:1.5rem}}
+.wheelbox{position:relative;max-width:360px;width:100%;margin:0 auto;aspect-ratio:1}
+.wheelbox canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--line),0 30px 60px -20px rgba(0,0,0,.7)}
+.wheelbox .pin{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--fg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.5));z-index:2}
+.wheelbox .hub{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:18px;background:linear-gradient(140deg,#fff,var(--ice) 55%,#4fb3c4);box-shadow:0 6px 16px rgba(0,0,0,.4);transform:rotate(-12deg);display:grid;place-items:center;font-size:1.6rem}
+.names{width:100%;margin-top:.8rem;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:16px;padding:.9rem 1rem;font:inherit;resize:vertical;min-height:90px}
+.names:focus{outline:none;border-color:var(--ice)}
+.verdict-big{margin-top:1.2rem;min-height:3.2em;font-family:var(--display);font-weight:900;font-size:clamp(1.2rem,3.4vw,1.7rem);color:var(--amber);line-height:1.2}
+
+/* Easter egg */
+.secret-hint{font-size:.75rem;color:var(--muted);opacity:.6}
+
+.reveal{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.reveal.pre{opacity:.001;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal.pre{opacity:1;transform:none}}
+</style>
+
+<!-- Ilustraciones reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gF" x1="0" x2="1"><stop offset="0" stop-color="#120803"/><stop offset=".3" stop-color="#4a2a12"/><stop offset=".48" stop-color="#2a170a"/><stop offset=".8" stop-color="#160b04"/><stop offset="1" stop-color="#070302"/></linearGradient>
+    <linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1e"/><stop offset=".4" stop-color="#f1cf6a"/><stop offset=".7" stop-color="#b8902f"/><stop offset="1" stop-color="#6a4f12"/></linearGradient>
+    <linearGradient id="gV" x1="0" x2="1"><stop offset="0" stop-color="#9fd3dd" stop-opacity=".6"/><stop offset=".28" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#d6f1f5" stop-opacity=".6"/><stop offset="1" stop-color="#5fa4b2" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="gVCap" x1="0" x2="1"><stop offset="0" stop-color="#0d3640"/><stop offset=".45" stop-color="#2a8597"/><stop offset="1" stop-color="#0b2a32"/></linearGradient>
+    <linearGradient id="gLabel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset="1" stop-color="#d8c095"/></linearGradient>
+    <radialGradient id="drop" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></radialGradient>
+    <g id="drops">
+      <circle cx="30" cy="150" r="2.4" fill="url(#drop)"/><circle cx="88" cy="132" r="3" fill="url(#drop)"/><circle cx="96" cy="160" r="1.8" fill="url(#drop)"/>
+      <circle cx="22" cy="278" r="2.6" fill="url(#drop)"/><circle cx="98" cy="290" r="3.2" fill="url(#drop)"/><circle cx="40" cy="292" r="1.6" fill="url(#drop)"/>
+      <ellipse cx="94" cy="300" rx="2" ry="4" fill="url(#drop)"/><circle cx="26" cy="200" r="1.6" fill="url(#drop)"/>
+    </g>
+    <symbol id="b-fernet" viewBox="0 0 120 320">
+      <rect x="42" y="2" width="36" height="42" rx="5" fill="url(#gCap)"/>
+      <g stroke="#6a4f12" stroke-opacity=".5"><line x1="48" y1="6" x2="48" y2="40"/><line x1="56" y1="6" x2="56" y2="40"/><line x1="64" y1="6" x2="64" y2="40"/><line x1="72" y1="6" x2="72" y2="40"/></g>
+      <path d="M46 44 h28 v28 c0 14 34 26 34 64 v162 a16 16 0 0 1 -16 16 H28 a16 16 0 0 1 -16 -16 V136 c0 -38 34 -50 34 -64z" fill="url(#gF)"/>
+      <path d="M46 44 h28 v6 h-28z" fill="#000" opacity=".4"/>
+      <rect x="20" y="168" width="80" height="98" rx="7" fill="url(#gLabel)"/>
+      <rect x="20" y="168" width="80" height="11" fill="url(#gCap)"/><rect x="20" y="255" width="80" height="11" fill="url(#gCap)"/>
+      <circle cx="60" cy="196" r="9" fill="none" stroke="#7a4a20" stroke-width="1.5"/><path d="M55 196 l5 -5 l5 5 l-5 5z" fill="#7a4a20"/>
+      <text x="60" y="226" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="15" fill="#2a1a10">FERNET</text>
+      <text x="60" y="239" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="7.5" fill="#7a4a20" letter-spacing="2.5"></text>
+      <text x="60" y="250" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="6.5" fill="#7a4a20">750 ml</text>
+      <path d="M26 96 c-4 20 -6 60 -6 200" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M100 150 v130" stroke="#ffb06a" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+      <use href="#drops"/>
+    </symbol>
+    <symbol id="b-vodka" viewBox="0 0 120 320">
+      <rect x="44" y="2" width="32" height="38" rx="5" fill="url(#gVCap)"/>
+      <rect x="44" y="30" width="32" height="4" fill="#8fe3f0" opacity=".6"/>
+      <path d="M47 40 h26 v40 c0 10 32 18 32 48 v170 a16 16 0 0 1 -16 16 H31 a16 16 0 0 1 -16 -16 V128 c0 -30 32 -38 32 -48z" fill="url(#gV)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+      <path d="M15 250 h90 v48 a16 16 0 0 1 -16 16 H31 a16 16 0 0 1 -16 -16z" fill="#ffffff" opacity=".35"/>
+      <rect x="24" y="170" width="72" height="80" rx="7" fill="#fff" opacity=".94"/>
+      <path d="M50 186 l10 -8 l10 8 l-10 8z" fill="none" stroke="#2a8597" stroke-width="2"/>
+      <text x="60" y="216" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="15" fill="#0f3b46">VODKA</text>
+      <text x="60" y="229" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="7.5" fill="#2a8597" letter-spacing="2.5"></text>
+      <text x="60" y="241" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="6.5" fill="#2a8597">DESTILADO</text>
+      <path d="M28 100 c-4 20 -6 60 -6 195" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <use href="#drops"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="gate" id="gate" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+    <div class="bigcube" aria-hidden="true"></div>
+    <h2 id="gate-t">¿Tenés 18 o más?</h2>
+    <p>En Bajo Cero vendemos bebidas alcohólicas. Solo pueden entrar mayores de edad.</p>
+    <div class="row">
+      <button class="btn btn-hot" id="gate-yes">Sí, entro 🧊</button>
+      <button class="btn btn-ghost" id="gate-no">Todavía no</button>
+    </div>
+    <p id="gate-msg" hidden style="color:var(--amber);font-weight:700">Te esperamos cuando cumplas 18. 🤙</p>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><span class="cube" aria-hidden="true"></span>Bajo<i>Cero</i></a>
+    <nav class="nav"><a href="#botellas">Botellas</a><a href="#desafio">Desafío</a><a href="#calculadora">Calculadora</a><a href="#combos">Combos</a></nav>
+    <div class="tools">
+      <button class="icon-btn" id="sound" hidden aria-label="Sonido" title="Sonido">🔇</button>
+      <button class="cartbtn" id="openCart" aria-label="Abrir pedido"><span id="cartTotalTop">$0</span><span class="n" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <canvas id="ice" aria-hidden="true"></canvas>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot"></span>Pedidos abiertos</span>
+      <h1>Tu previa,<br><span class="frost">bajo cero</span><br>y con <span class="swapbox" id="swap"><span>fernet</span></span>.</h1>
+      <p class="lead">Fernet Branca y vodka Smirnoff al mejor precio, directo a tu juntada. Armás el pedido acá en un minuto y lo cerramos por WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn btn-hot" href="#botellas">Ver botellas →</a>
+        <a class="btn btn-ghost" href="#calculadora">¿Cuánto llevo?</a>
+      </div>
+      <div class="stats">
+        <div><b>$20.000</b><span>Fernet Branca 750 ml</span></div>
+        <div><b>$10.000</b><span>Vodka Smirnoff</span></div>
+        <div><b>1 min</b><span>para pedir</span></div>
+      </div>
+    </div>
+    <div class="hero-glass" aria-hidden="true">
+      <span class="tag t1">30/70 🤌</span>
+      <span class="tag t2">Hielo hasta arriba</span>
+      <svg viewBox="0 0 240 340">
+        <defs>
+          <clipPath id="heroClip"><path d="M40 40 L200 40 L184 316 a14 14 0 0 1 -14 13 H70 a14 14 0 0 1 -14 -13 Z"/></clipPath>
+          <linearGradient id="cola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3212"/><stop offset=".4" stop-color="#3a1808"/><stop offset="1" stop-color="#160803"/></linearGradient>
+          <linearGradient id="glassG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".2" stop-color="#fff" stop-opacity=".02"/><stop offset=".85" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+          <linearGradient id="cubeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#8fe3f0" stop-opacity=".25"/></linearGradient>
+        </defs>
+        <g clip-path="url(#heroClip)">
+          <rect width="240" height="340" fill="url(#glassG)"/>
+          <rect id="heroLiquid" x="0" y="350" width="240" height="300" fill="url(#cola)"/>
+          <rect id="heroFoam" x="0" y="340" width="240" height="22" fill="#e6c18e"/>
+          <g id="heroFoamDots" fill="#f6dcb4"></g>
+          <g id="heroIce" opacity="0">
+            <g class="hc"><rect x="60" y="66" width="54" height="54" rx="10" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".8" stroke-width="2" transform="rotate(-12 87 93)"/></g>
+            <g class="hc"><rect x="122" y="56" width="58" height="58" rx="10" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".8" stroke-width="2" transform="rotate(14 151 85)"/></g>
+            <g class="hc"><rect x="88" y="120" width="52" height="52" rx="10" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(6 114 146)" opacity=".8"/></g>
+          </g>
+          <g id="bubbles" fill="#ffd9a8" opacity=".55"></g>
+        </g>
+        <path d="M40 40 L200 40 L184 316 a14 14 0 0 1 -14 13 H70 a14 14 0 0 1 -14 -13 Z" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+        <path d="M56 58 L68 300" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+        <g fill="url(#drop)"><circle cx="190" cy="120" r="3"/><circle cx="186" cy="190" r="2.2"/><circle cx="52" cy="230" r="2.6"/><ellipse cx="180" cy="260" rx="2" ry="4"/></g>
+        <rect x="150" y="2" width="11" height="160" rx="5.5" fill="#ff5d2a" transform="rotate(14 155 80)"/>
+        <rect x="150" y="2" width="4" height="160" rx="2" fill="#fff" opacity=".35" transform="rotate(14 155 80)"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<main>
+<section id="botellas" class="wrap">
+  <div class="head reveal">
+    <div><span class="eyebrow">Las botellas</span><h2>Dos clásicos.<br>Cero vueltas.</h2></div>
+    <p>Bien frías, listas para la juntada. Elegí cuántas querés y sumalas al pedido.</p>
+  </div>
+  <div class="prods">
+    <article class="prod f reveal" data-tilt>
+      <span class="badge">🔥 El más pedido</span>
+      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><svg class="bottle" viewBox="0 0 120 320" role="img" aria-label="Botella de Fernet Branca"><use href="#b-fernet"/></svg></div>
+      <h3>Fernet Branca</h3>
+      <p class="sub">Amargo, con cuerpo y el sabor de toda juntada. Con coca y mucho hielo no falla.</p>
+      <div class="notes"><span>🌿 Hierbas</span><span>☕ Amargo</span><span>🥤 Ideal con cola</span><span>750 ml</span></div>
+      <div class="buy">
+        <div class="price">$20.000<small>por botella</small></div>
+        <div class="buyctl">
+          <div class="stepper"><button type="button" data-step="fernet" data-d="-1" aria-label="Menos fernet">−</button><output id="sel-fernet">1</output><button type="button" data-step="fernet" data-d="1" aria-label="Más fernet">+</button></div>
+          <button class="btn btn-light" data-add="fernet">Agregar</button>
+        </div>
+      </div>
+    </article>
+    <article class="prod v reveal" data-tilt>
+      <span class="badge">❄️ Rinde más</span>
+      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><svg class="bottle" viewBox="0 0 120 320" role="img" aria-label="Botella de vodka Smirnoff"><use href="#b-vodka"/></svg></div>
+      <h3>Vodka Smirnoff</h3>
+      <p class="sub">Limpio y versátil. Con jugo, energizante o en lo que se te ocurra a las 2 AM.</p>
+      <div class="notes"><span>❄️ Suave</span><span>🍊 Con jugo</span><span>⚡ Con energizante</span><span>🍹 Para tragos</span></div>
+      <div class="buy">
+        <div class="price">$10.000<small>por botella</small></div>
+        <div class="buyctl">
+          <div class="stepper"><button type="button" data-step="vodka" data-d="-1" aria-label="Menos vodka">−</button><output id="sel-vodka">1</output><button type="button" data-step="vodka" data-d="1" aria-label="Más vodka">+</button></div>
+          <button class="btn btn-light" data-add="vodka">Agregar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="armador" class="wrap">
+  <div class="mixer reveal">
+    <div class="glass" id="glassWrap" aria-hidden="true">
+      <svg viewBox="0 0 200 290">
+        <defs>
+          <clipPath id="mixClip"><path d="M30 30 L170 30 L156 268 a12 12 0 0 1 -12 11 H56 a12 12 0 0 1 -12 -11 Z"/></clipPath>
+          <linearGradient id="mixed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a10"/><stop offset="1" stop-color="#1c0b04"/></linearGradient>
+        </defs>
+        <g clip-path="url(#mixClip)">
+          <rect width="200" height="290" fill="url(#glassG)"/>
+          <rect id="mxCola" x="0" y="50" width="200" height="240" fill="#5a260c"/>
+          <rect id="mxFernet" x="0" y="200" width="200" height="90" fill="#140904"/>
+          <rect id="mxMixed" x="0" y="50" width="200" height="240" fill="url(#mixed)" opacity="0"/>
+          <rect id="mxFoam" x="0" y="42" width="200" height="14" fill="#e6c18e"/>
+          <rect x="48" y="70" width="46" height="46" rx="9" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".7" stroke-width="2" transform="rotate(-10 71 93)"/>
+          <rect x="104" y="82" width="48" height="48" rx="9" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".7" stroke-width="2" transform="rotate(12 128 106)"/>
+          <rect x="74" y="134" width="40" height="40" rx="8" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="rotate(4 94 154)" opacity=".7"/>
+        </g>
+        <path d="M30 30 L170 30 L156 268 a12 12 0 0 1 -12 11 H56 a12 12 0 0 1 -12 -11 Z" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+        <path d="M46 48 L58 250" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+        <g id="spoon"><rect x="128" y="-20" width="7" height="230" rx="3.5" fill="#c9d4d1" transform="rotate(10 131 95)"/></g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Armá tu vaso</span>
+      <h2 style="font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:900;margin-top:.5rem">¿Cómo te gusta el fernet?</h2>
+      <div class="ratio" id="ratio">30<span>/</span>70</div>
+      <p class="fine">fernet / cola</p>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <label for="mix" class="fine" style="display:block;margin-top:.6rem">Mové la barra para cambiar la cantidad de fernet</label>
+      <input type="range" id="mix" class="range" min="5" max="80" value="30">
+      <div class="ticks"><span>Más cola</span><span>Más fernet</span></div>
+      <div class="chips">
+        <button class="chip" data-preset="20">Suave</button>
+        <button class="chip" data-preset="30" aria-pressed="true">Clásico 30/70</button>
+        <button class="chip" data-preset="50">Cargado</button>
+      </div>
+      <div class="mixacts">
+        <button class="btn btn-ghost" id="stir">🥄 Revolver</button>
+        <button class="btn btn-hot" id="mixAdd">Quiero fernet para esto</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="desafio" class="wrap">
+  <div class="head reveal">
+    <div><span class="eyebrow">Desafío 30/70</span><h2>¿Sabés servir<br>o te sacamos la botella?</h2></div>
+    <p>Mantené apretado para servir. Primero fernet, después coca. Ojo que rebalsa.<br><strong style="color:var(--amber)">🏆 Sacá 100 y te descontamos $3.000 del pedido.</strong></p>
+  </div>
+  <div class="game reveal">
+    <div class="glass" id="gGlass" aria-hidden="true">
+      <svg viewBox="0 0 200 300">
+        <defs><clipPath id="gClip"><path d="M30 40 L170 40 L156 278 a12 12 0 0 1 -12 11 H56 a12 12 0 0 1 -12 -11 Z"/></clipPath></defs>
+        <rect id="gStream" x="96" y="-40" width="9" height="0" rx="4" fill="#2a1408"/>
+        <g clip-path="url(#gClip)">
+          <rect width="200" height="300" fill="url(#glassG)"/>
+          <rect id="gCola" x="0" y="290" width="200" height="0" fill="#5a260c"/>
+          <rect id="gFernet" x="0" y="290" width="200" height="0" fill="#140904"/>
+          <rect id="gMixed" x="0" y="290" width="200" height="0" fill="url(#mixed)" opacity="0"/>
+          <rect id="gFoam" x="0" y="290" width="200" height="0" fill="#e6c18e"/>
+          <rect x="50" y="80" width="44" height="44" rx="9" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".7" stroke-width="2" transform="rotate(-10 72 102)"/>
+          <rect x="106" y="96" width="46" height="46" rx="9" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".7" stroke-width="2" transform="rotate(12 129 119)"/>
+          <rect x="76" y="150" width="40" height="40" rx="8" fill="url(#cubeG)" stroke="#fff" stroke-opacity=".5" stroke-width="2" opacity=".7"/>
+        </g>
+        <path d="M30 40 L170 40 L156 278 a12 12 0 0 1 -12 11 H56 a12 12 0 0 1 -12 -11 Z" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+        <line x1="20" y1="65" x2="40" y2="65" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="16" y="69" text-anchor="end" font-family="Manrope,sans-serif" font-weight="800" font-size="10" fill="var(--amber)">lleno</text>
+        <line x1="20" y1="215" x2="40" y2="215" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="16" y="219" text-anchor="end" font-family="Manrope,sans-serif" font-weight="800" font-size="10" fill="var(--amber)">30</text>
+        <g id="gSpill" fill="#5a260c" opacity="0">
+          <path d="M28 40 q-6 30 -4 60 q2 8 6 0 q2 -30 -2 -60z"/><path d="M172 40 q6 40 3 90 q-2 8 -6 0 q-1 -50 3 -90z"/>
+          <ellipse cx="100" cy="296" rx="90" ry="6"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="live">
+        <div><span>Fernet</span><b id="gF">0%</b></div>
+        <div><span>Coca</span><b id="gC">0%</b></div>
+        <div><span>Récord</span><b id="gBest">—</b></div>
+      </div>
+      <div class="pours">
+        <button class="hold fer" id="pourF">🟤 Servir fernet<small>mantené apretado</small></button>
+        <button class="hold col" id="pourC">🥤 Servir coca<small>mantené apretado</small></button>
+      </div>
+      <div class="gameacts">
+        <button class="btn btn-hot" id="gEval">¿Cómo quedó?</button>
+        <button class="btn btn-ghost" id="gReset">Otro vaso</button>
+      </div>
+      <div class="score" id="gScore" hidden>
+        <div class="big" id="gPts">0<small>/100</small></div>
+        <div><strong id="gMsg"></strong><p id="gSub"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculadora" class="wrap">
+  <div class="head reveal">
+    <div><span class="eyebrow">Calculadora de previa</span><h2>¿Cuántas botellas<br>llevamos?</h2></div>
+    <p>Decinos cuántos son y qué tan larga viene la noche. Te armamos el pedido para que no falte nada.</p>
+  </div>
+  <div class="calc reveal">
+    <div class="panel">
+      <label class="lab" for="ppl">Personas <b id="pplOut">8</b></label>
+      <input type="range" id="ppl" class="range" min="2" max="50" value="8">
+      <div class="people" id="pplIcons" aria-hidden="true"></div>
+      <p class="q">¿Cómo viene la noche?</p>
+      <div class="seg" role="group" aria-label="Duración de la noche">
+        <button data-lvl="3">Tranqui</button>
+        <button data-lvl="4" aria-pressed="true">Previa larga</button>
+        <button data-lvl="6">Hasta el after</button>
+      </div>
+      <p class="q">¿Qué toman?</p>
+      <div class="seg" role="group" aria-label="Preferencia">
+        <button data-pref="f">Fernet</button>
+        <button data-pref="m" aria-pressed="true">De todo</button>
+        <button data-pref="v">Vodka</button>
+      </div>
+      <label class="toggle" for="spare"><span><strong>Sumar botellas de reserva</strong><br><span class="fine">Por si cae más gente. Nunca falta.</span></span><input type="checkbox" id="spare" checked></label>
+    </div>
+    <div class="panel result">
+      <div class="res-row"><svg class="mini" viewBox="0 0 120 320" aria-hidden="true"><use href="#b-fernet"/></svg><div><strong>Fernet</strong><div class="bars" id="barsF"></div></div><b id="rF">0</b></div>
+      <div class="res-row"><svg class="mini" viewBox="0 0 120 320" aria-hidden="true"><use href="#b-vodka"/></svg><div><strong>Vodka</strong><div class="bars" id="barsV"></div></div><b id="rV">0</b></div>
+      <div class="res-total">
+        <div><span class="fine">Total sugerido</span><div class="price" id="rT">$0</div><span class="fine" id="rPer"></span></div>
+        <button class="btn btn-hot" id="calcAdd">Sumar todo al pedido</button>
+      </div>
+      <p class="hint" id="rHint"></p>
+      <p class="fine" style="margin-top:.4rem">Estimación aproximada para que no se corte la previa. Después lo ajustás en el carrito.</p>
+    </div>
+  </div>
+</section>
+
+<section id="combos" class="wrap">
+  <div class="head reveal">
+    <div><span class="eyebrow">Combos</span><h2>Para no pensar.</h2></div>
+    <p>Un toque y queda todo en el pedido.</p>
+  </div>
+  <div class="combos" id="comboList"></div>
+</section>
+
+<section class="wrap">
+  <div class="head reveal"><div><span class="eyebrow">Cómo pedir</span><h2>Así de fácil.</h2></div></div>
+  <div class="steps">
+    <div class="step reveal"><h3>Elegí tus botellas</h3><p>Sumá fernet, vodka o un combo. Si no sabés cuánto llevar, usá la calculadora.</p></div>
+    <div class="step reveal"><h3>Mandá el pedido</h3><p>Tocá «Pedir por WhatsApp». El mensaje se escribe solo con todo el detalle.</p></div>
+    <div class="step reveal"><h3>Coordinamos y listo</h3><p>Te confirmamos stock, arreglamos la entrega y pagás en efectivo o transferencia.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="head reveal"><div><span class="eyebrow">Preguntas</span><h2>Lo que siempre<br>nos preguntan.</h2></div></div>
+  <div class="faq">
+    <details><summary>¿Cómo pago?</summary><p>En efectivo o por transferencia cuando coordinamos la entrega.</p></details>
+    <details><summary>¿Hacen envíos?</summary><p>Sí. Cuando nos escribís por WhatsApp arreglamos el lugar y el horario de entrega.</p></details>
+    <details><summary>¿Puedo cambiar el pedido después de mandarlo?</summary><p>Claro. Escribinos por el mismo chat antes de la entrega y lo ajustamos.</p></details>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="final reveal">
+    <div class="bg" aria-hidden="true">🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊</div>
+    <h2>La previa no se arma sola.</h2>
+    <p>Armá tu pedido y te contestamos por WhatsApp.</p>
+    <button class="btn" id="finalCta">Ver mi pedido →</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Bajo Cero</strong><br>Fernet Branca y vodka Smirnoff para tu previa.<br>WhatsApp: <span style="user-select:all;color:var(--fg)">+54 9 11 3441-6954</span></div>
+    <div style="max-width:42ch">Prohibida la venta de bebidas alcohólicas a menores de 18 años. Beber con moderación. Si vas a manejar, no tomes.</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div class="wrap"><div><small id="mbarItems">0 botellas</small><b id="mbarTotal">$0</b></div><button class="btn btn-hot" id="mbarOpen">Ver pedido</button></div></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+  <header><h2>Tu pedido</h2><button class="icon-btn" id="closeCart" aria-label="Cerrar">✕</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum">
+    <div class="meter" id="meter"></div>
+    <div class="tot"><span>Total</span><b id="drawerTotal">$0</b></div>
+    <a class="btn btn-hot" id="order" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp 💬</a>
+    <button class="btn btn-ghost" id="copyOrder" hidden>📋 Copiar pedido</button>
+    <p class="fine" style="text-align:center">Se abre WhatsApp con el pedido escrito. Si no se abre, copiá el pedido y mandalo al <span style="user-select:all;color:var(--fg);font-weight:800">+54 9 11 3441-6954</span>.</p>
+    <textarea id="copyBox" class="names" readonly hidden style="min-height:120px"></textarea>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+const WHATSAPP = "5491134416954";
+const P = {
+  fernet:{name:"Fernet Branca 750 ml",price:20000,sym:"b-fernet",bg:"linear-gradient(155deg,#4a2a12,#160d07)",yield:5},
+  vodka:{name:"Vodka Smirnoff",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#1d5866,#0c2128)",yield:7}
+};
+const COMBOS=[
+  {name:"Dúo previa",f:1,v:1,text:"1 fernet + 1 vodka. Para que nadie se quede sin lo suyo."},
+  {name:"Doble fernet",f:2,v:0,text:"2 fernets. Para los que saben lo que quieren."},
+  {name:"La juntada",f:3,v:2,text:"3 fernets + 2 vodkas. Cumple, asado o lo que venga.",hot:true},
+  {name:"Trío vodka",f:0,v:3,text:"3 vodkas. Ideal para tragos y jarras compartidas."},
+  {name:"La fiesta",f:5,v:4,text:"5 fernets + 4 vodkas. Para la casa llena.",hot:true}
+];
+const cart={fernet:0,vodka:0}, sel={fernet:1,vodka:1};
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+n.toLocaleString("es-AR");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* Gate */
+/* Pantalla de +18 desactivada */
+$("gate-yes").onclick=()=>{store.set("bc-18","1");$("gate").hidden=true;clink();burst(innerWidth/2,innerHeight/2,40)};
+$("gate-no").onclick=()=>{$("gate-msg").hidden=false};
+
+/* Sonido */
+let soundOn=false, AC=null; /* sonidos desactivados */
+function paintSound(){$("sound").textContent=soundOn?"🔊":"🔇";$("sound").setAttribute("aria-label",soundOn?"Sonido activado":"Sonido desactivado")}
+paintSound();
+$("sound").onclick=()=>{soundOn=!soundOn;store.set("bc-sound",soundOn?"1":"0");paintSound();if(soundOn)clink()};
+function clink(pitch=1){
+  if(!soundOn)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+    [1760,2640,3520].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f*pitch*(1+Math.random()*.02);
+      g.gain.setValueAtTime(0,t+i*.05);g.gain.linearRampToValueAtTime(.045/(i+1),t+i*.05+.006);g.gain.exponentialRampToValueAtTime(.0001,t+i*.05+.5);
+      o.connect(g).connect(OUT(AC));o.start(t+i*.045);o.stop(t+i*.045+.4)})}catch(e){}
+}
+
+/* Progreso */
+addEventListener("scroll",()=>{const h=document.documentElement;$("progress").style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+
+/* Cinta */
+const words=["FERNET","🧊","«EL ÚLTIMO Y NOS VAMOS»","🧊","VODKA","🧊","«¿QUIÉN TRAJO HIELO?»","🧊","30/70","🧊","«YO HOY NO TOMO»","🧊","PEDÍ POR WHATSAPP","🧊","«ES MEDICINAL»","🧊"];
+$("tape").innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join("");
+
+/* Palabra que cambia */
+const swaps=["fernet","vodka","hielo","amigos"];let si=0;
+setInterval(()=>{si=(si+1)%swaps.length;$("swap").innerHTML=`<span>${swaps[si]}</span>`},2300);
+
+/* Spotlight */
+const hero=$("inicio"),spot=$("spot");
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();spot.style.left=(e.clientX-r.left)+"px";spot.style.top=(e.clientY-r.top)+"px"});
+
+/* Vaso del hero */
+(function(){
+  const liq=$("heroLiquid"),foam=$("heroFoam"),dots=$("heroFoamDots"),ice=$("heroIce"),bub=$("bubbles");
+  for(let i=0;i<18;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",40+Math.random()*160);c.setAttribute("r",2+Math.random()*4);dots.appendChild(c)}
+  let t0=null;const target=72;
+  function step(t){if(!t0)t0=t;const k=reduce?1:Math.min(1,(t-t0)/2000);const e=1-Math.pow(1-k,3);
+    const y=340-(340-target)*e;liq.setAttribute("y",y+18);foam.setAttribute("y",y);
+    dots.querySelectorAll("circle").forEach((c,i)=>c.setAttribute("cy",y+4+(i%4)*3));
+    ice.setAttribute("opacity",Math.min(1,e*1.4));if(k<1)requestAnimationFrame(step);else live()}
+  requestAnimationFrame(step);
+  function live(){if(reduce)return;const bs=[];
+    for(let i=0;i<18;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r",1+Math.random()*2.5);bub.appendChild(c);bs.push({c,x:60+Math.random()*120,y:110+Math.random()*210,v:.3+Math.random()*.8})}
+    const cubes=[...ice.querySelectorAll(".hc")];let t=0;
+    (function loop(){t+=.02;for(const b of bs){b.y-=b.v;if(b.y<96)b.y=320;b.c.setAttribute("cx",b.x+Math.sin(b.y/12)*2);b.c.setAttribute("cy",b.y)}
+      cubes.forEach((c,i)=>c.setAttribute("transform",`translate(0 ${Math.sin(t+i*1.7)*3})`));requestAnimationFrame(loop)})()}
+})();
+
+/* Hielo flotando */
+(function(){
+  const c=$("ice");if(reduce)return;const x=c.getContext("2d");let W,H;const d=devicePixelRatio||1;const cubes=[];
+  function size(){W=c.width=c.offsetWidth*d;H=c.height=c.offsetHeight*d}size();addEventListener("resize",size);
+  for(let i=0;i<18;i++)cubes.push({x:Math.random(),y:Math.random(),s:12+Math.random()*30,r:Math.random()*6,v:.00025+Math.random()*.0007,vr:(Math.random()-.5)*.004,a:.15+Math.random()*.3});
+  (function draw(){x.clearRect(0,0,W,H);
+    for(const q of cubes){q.y-=q.v;q.r+=q.vr;if(q.y<-.1)q.y=1.1;const s=q.s*d;
+      x.save();x.translate(q.x*W,q.y*H);x.rotate(q.r);x.globalAlpha=q.a;
+      const g=x.createLinearGradient(-s/2,-s/2,s/2,s/2);g.addColorStop(0,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(143,227,240,.05)");
+      x.fillStyle=g;x.strokeStyle="rgba(190,240,248,.9)";x.lineWidth=1.3*d;x.beginPath();
+      if(x.roundRect)x.roundRect(-s/2,-s/2,s,s,s*.22);else x.rect(-s/2,-s/2,s,s);x.fill();x.stroke();
+      x.fillStyle="rgba(255,255,255,.6)";x.fillRect(-s*.3,-s*.3,s*.18,s*.06);x.restore()}
+    requestAnimationFrame(draw)})();
+})();
+
+/* Tilt + brillo en tarjetas */
+document.querySelectorAll("[data-tilt]").forEach(el=>{
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    el.style.setProperty("--mx",px*100+"%");el.style.setProperty("--my",py*100+"%");
+    if(!reduce&&matchMedia("(hover:hover)").matches)el.style.transform=`perspective(1000px) rotateY(${(px-.5)*9}deg) rotateX(${-(py-.5)*9}deg)`});
+  el.addEventListener("pointerleave",()=>el.style.transform="");
+});
+
+/* Confeti */
+const cv=$("confetti"),cx=cv.getContext("2d");let parts=[],running=false;
+function sizeC(){cv.width=innerWidth*(devicePixelRatio||1);cv.height=innerHeight*(devicePixelRatio||1)}sizeC();addEventListener("resize",sizeC);
+function burst(x,y,n=26){if(reduce)return;const d=devicePixelRatio||1;const cols=["#8fe3f0","#ffffff","#ff5d2a","#ffb547","#d9f7fb"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*8;parts.push({x:x*d,y:y*d,vx:Math.cos(a)*s*d,vy:(Math.sin(a)*s-6)*d,r:Math.random()*6,vr:(Math.random()-.5)*.3,size:(5+Math.random()*7)*d,c:cols[i%cols.length],life:1})}
+  if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio||1;
+  parts.forEach(p=>{p.vy+=.35*d;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.012;cx.save();cx.globalAlpha=Math.max(0,p.life);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.size/2,-p.size/2,p.size,p.size);cx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+50);if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* Carrito */
+let lastMsg="";
+const count=()=>cart.fernet+cart.vodka;
+const total=()=>cart.fernet*P.fernet.price+cart.vodka*P.vodka.price;
+const servings=(f,v)=>f*P.fernet.yield+v*P.vodka.yield;
+const peopleFor=(f,v)=>Math.floor(servings(f,v)/4);
+let PRIZE=store.get("bc-prize")||null;const PRIZE_AMT=3000;
+function render(){
+  const n=count(),t0=total(),disc=PRIZE&&n?Math.min(PRIZE_AMT,t0):0,t=t0-disc;
+  $("cartCount").textContent=n;$("cartTotalTop").textContent=fmt(t);
+  $("drawerTotal").textContent=fmt(t);$("mbarTotal").textContent=fmt(t);
+  $("mbarItems").textContent=`${n} botella${n===1?"":"s"}`;
+  $("mbar").classList.toggle("show",n>0&&innerWidth<760);
+  const L=$("lines");
+  if(!n)L.innerHTML=`<div class="empty"><div class="em">🫗</div><p style="margin-top:.6rem">Tu pedido está vacío.<br>Sumá una botella para arrancar.</p></div>`;
+  else L.innerHTML=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`
+    <div class="line"><div class="th" style="background:${P[k].bg}"><svg viewBox="0 0 120 320"><use href="#${P[k].sym}"/></svg></div>
+    <div><div class="nm">${P[k].name}</div><div class="pr">${fmt(P[k].price)} c/u · ${fmt(P[k].price*cart[k])}</div></div>
+    <div class="stepper"><button data-cart="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${cart[k]}</output><button data-cart="${k}" data-d="1" aria-label="Sumar uno">+</button></div></div>`).join("")
+    +(disc?`<div class="line" style="border-color:var(--amber)"><div class="th" style="background:linear-gradient(140deg,var(--amber),var(--hot));font-size:1.6rem">🏆</div><div><div class="nm">Premio desafío 30/70</div><div class="pr">Código ${PRIZE}</div></div><b style="color:var(--amber);font-variant-numeric:tabular-nums">−${fmt(disc)}</b></div>`:"");
+  /* Medidor */
+  const M=$("meter");
+  if(!n){M.hidden=true}else{M.hidden=false;
+    const ppl=peopleFor(cart.fernet,cart.vodka);const goal=Math.max(10,Math.ceil((ppl+1)/10)*10);
+    const nf=peopleFor(cart.fernet+1,cart.vodka);
+    M.innerHTML=`<div class="top-row"><span>Alcanza para</span><b>~${ppl} persona${ppl===1?"":"s"}</b></div>
+      <div class="bar"><i style="width:${Math.min(100,ppl/goal*100)}%"></i></div>
+      <div class="nudge"><span>Con 1 fernet más: ~${nf} personas</span><button class="btn btn-light" data-nudge>+1 fernet</button></div>`}
+  const a=$("order");
+  if(n){const lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`• ${cart[k]} x ${P[k].name} (${fmt(P[k].price*cart[k])})`);
+    if(disc)lines.push(`🏆 Premio desafío 30/70: -${fmt(disc)} (código ${PRIZE})`);
+    const msg=`¡Hola Bajo Cero! 🧊 Quiero hacer este pedido:\n${lines.join("\n")}\n\nTotal: ${fmt(t)}`;
+    lastMsg=msg;a.href=`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(msg)}`;a.setAttribute("aria-disabled","false");$("copyOrder").hidden=false}
+  else{lastMsg="";a.href="#";a.setAttribute("aria-disabled","true");$("copyOrder").hidden=true}
+}
+addEventListener("resize",render);
+$("lines").addEventListener("click",e=>{const b=e.target.closest("[data-cart]");if(!b)return;const k=b.dataset.cart;cart[k]=Math.max(0,Math.min(99,cart[k]+ +b.dataset.d));clink(+b.dataset.d>0?1.1:.8);render()});
+$("meter").addEventListener("click",e=>{const b=e.target.closest("[data-nudge]");if(!b)return;const r=b.getBoundingClientRect();cart.fernet++;clink(1.1);render();burst(r.left+r.width/2,r.top,18)});
+$("copyOrder").addEventListener("click",()=>{const box=$("copyBox");const done=()=>toast("Pedido copiado. Pegalo en WhatsApp 📋");
+  const fallback=()=>{box.hidden=false;box.value=lastMsg;box.focus();box.select();toast("Mantené apretado el texto y tocá Copiar")};
+  try{navigator.clipboard.writeText(lastMsg).then(done,fallback)}catch(e){fallback()}});
+$("order").addEventListener("click",()=>{if(!count())return;
+  /* Pedido mandado: se usa el premio y se habilita un nuevo intento del desafío */
+  setTimeout(()=>{if(PRIZE){PRIZE=null;try{localStorage.removeItem("bc-prize")}catch(e){}}if(window.unlockGame)window.unlockGame();render()},800)});
+$("order").addEventListener("click",()=>{if(count()){burst(innerWidth/2,innerHeight*.7,60);clink(1.2)}});
+
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),1900)}
+function fly(from){
+  const btn=$("openCart"),cb=btn.getBoundingClientRect();
+  if(!reduce&&from){const r=from.getBoundingClientRect();
+    for(let i=0;i<4;i++){const f=document.createElement("div");f.className="fly";f.style.left=(r.left+r.width/2-11)+"px";f.style.top=(r.top+r.height/2-11)+"px";document.body.appendChild(f);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transitionDelay=i*70+"ms";f.style.transform=`translate(${cb.left+cb.width/2-r.left-r.width/2}px,${cb.top+cb.height/2-r.top-r.height/2}px) rotate(${200+i*50}deg) scale(.45)`;f.style.opacity=".15"}));
+      setTimeout(()=>f.remove(),1100)}}
+  setTimeout(()=>{btn.classList.remove("bump");void btn.offsetWidth;btn.classList.add("bump");clink()},650);
+}
+function add(f,v,el,msg,big){cart.fernet+=f;cart.vodka+=v;render();fly(el);toast(msg||"¡Agregado al pedido! 🧊");
+  if(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,big?50:22)}
+  if(el&&el.classList.contains("btn")){const old=el.textContent;el.classList.add("done");el.textContent="✓ Listo";setTimeout(()=>{el.classList.remove("done");el.textContent=old},1200)}}
+
+document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.step;sel[k]=Math.max(1,Math.min(24,sel[k]+ +b.dataset.d));$("sel-"+k).textContent=sel[k];clink(.9)}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.add;add(k==="fernet"?sel[k]:0,k==="vodka"?sel[k]:0,b,`+${sel[k]} ${k} al pedido 🧊`)}));
+
+/* Combos */
+const bottleSvg=s=>`<svg viewBox="0 0 120 320" aria-hidden="true"><use href="#${s}"/></svg>`;
+$("comboList").innerHTML=COMBOS.map((c,i)=>`<div class="combo reveal${c.hot?" hot":""}">${c.hot?'<span class="ribbon">Top</span>':""}
+  <div class="art">${bottleSvg("b-fernet").repeat(Math.min(c.f,4))}${bottleSvg("b-vodka").repeat(Math.min(c.v,4))}</div>
+  <h3>${c.name}</h3><p>${c.text}</p>
+  <div class="row"><strong>${fmt(c.f*P.fernet.price+c.v*P.vodka.price)}</strong><button class="btn ${c.hot?"btn-hot":"btn-light"}" data-combo="${i}">Sumar</button></div></div>`).join("");
+document.querySelectorAll("[data-combo]").forEach(b=>b.addEventListener("click",()=>{const c=COMBOS[+b.dataset.combo];add(c.f,c.v,b,`${c.name} agregado 🔥`,true)}));
+
+function openCart(){$("drawer").classList.add("open");$("scrim").classList.add("open");$("drawer").setAttribute("aria-hidden","false");$("closeCart").focus()}
+function closeCart(){$("drawer").classList.remove("open");$("scrim").classList.remove("open");$("drawer").setAttribute("aria-hidden","true")}
+$("openCart").onclick=openCart;$("mbarOpen").onclick=openCart;$("finalCta").onclick=openCart;
+$("closeCart").onclick=closeCart;$("scrim").onclick=closeCart;
+addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+
+/* Armador */
+const mix=$("mix");
+const verdicts=[[12,"Eso es coca con perfume 😅"],[22,"Suave, para arrancar tranqui"],[35,"El 30/70 de manual 👌"],[50,"Cargadito. Respeto. 🫡"],[65,"Esto ya es fernet con un toque de coca"],[101,"Arriesgado. Tomá agua entre vaso y vaso 💧"]];
+let mixed=false;
+function mixRender(){
+  const p=+mix.value;$("ratio").innerHTML=`${p}<span>/</span>${100-p}`;
+  $("verdict").textContent=verdicts.find(v=>p<v[0])[1];
+  mix.style.setProperty("--p",((p-5)/75*100)+"%");
+  const top=50,bottom=280,fh=(bottom-top)*p/100;
+  $("mxFernet").setAttribute("y",bottom-fh);$("mxFernet").setAttribute("height",fh+20);
+  $("mxFoam").setAttribute("height",4+(100-p)*.17);
+  if(mixed){mixed=false;$("mxMixed").style.transition="opacity .3s";$("mxMixed").setAttribute("opacity","0")}
+  document.querySelectorAll("[data-preset]").forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.preset===p)));
+}
+mix.addEventListener("input",mixRender);
+document.querySelectorAll("[data-preset]").forEach(c=>c.addEventListener("click",()=>{mix.value=c.dataset.preset;mixRender();clink(.9)}));
+$("stir").onclick=()=>{const g=$("glassWrap");g.classList.remove("stirring");void g.offsetWidth;g.classList.add("stirring");
+  const m=$("mxMixed");const p=+mix.value;const l=Math.round(90-p*.9);m.querySelector?0:0;
+  document.querySelector("#mixed stop:first-child").setAttribute("stop-color",`hsl(22,70%,${Math.max(8,l*.32)}%)`);
+  m.style.transition="opacity 1.4s";m.setAttribute("opacity","1");mixed=true;
+  if(!reduce){let i=0;const iv=setInterval(()=>{clink(.7+Math.random()*.2);if(++i>3)clearInterval(iv)},280)}else clink()};
+$("mixAdd").onclick=e=>{add(1,0,e.currentTarget,`Fernet para tu ${mix.value}/${100-mix.value} 🤌`)};
+mixRender();
+
+/* Calculadora */
+let lvl=4,pref="m";const ppl=$("ppl");
+function calc(){
+  const n=+ppl.value;$("pplOut").textContent=n;
+  const icons=["🙋","🙋‍♂️","🙋‍♀️","🕺","💃"];
+  $("pplIcons").innerHTML=Array.from({length:n},(_,i)=>`<span style="animation-delay:${i*8}ms">${icons[i%icons.length]}</span>`).join("");
+  const drinks=n*lvl;const share=pref==="f"?.85:pref==="v"?.15:.6;
+  let f=Math.ceil(drinks*share/P.fernet.yield),v=Math.ceil(drinks*(1-share)/P.vodka.yield);
+  if($("spare").checked){f+=Math.max(1,Math.ceil(n/10));v+=Math.max(1,Math.ceil(n/15))}
+  $("rF").textContent=f;$("rV").textContent=v;
+  $("barsF").innerHTML=Array.from({length:Math.min(f,30)},()=>'<i style="background:#7a4a20"></i>').join("");
+  $("barsV").innerHTML=Array.from({length:Math.min(v,30)},()=>'<i style="background:var(--ice)"></i>').join("");
+  const t=f*P.fernet.price+v*P.vodka.price;
+  $("rT").textContent=fmt(t);$("rPer").textContent=`${fmt(Math.round(t/n))} por persona`;
+  const hints=[[6,"Para una juntada chica, esto alcanza y sobra 😎"],[15,"Con esto la previa no se corta 🔥"],[30,"Previa grande. Mejor que sobre a que falte 💪"],[999,"Esto ya es una fiesta. Escribinos y lo coordinamos 🎉"]];
+  $("rHint").textContent=hints.find(h=>n<=h[0])[1];
+  return[f,v];
+}
+ppl.addEventListener("input",calc);$("spare").addEventListener("change",calc);
+document.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{lvl=+b.dataset.lvl;document.querySelectorAll("[data-lvl]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));calc();clink(.9)}));
+document.querySelectorAll("[data-pref]").forEach(b=>b.addEventListener("click",()=>{pref=b.dataset.pref;document.querySelectorAll("[data-pref]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));calc();clink(.9)}));
+$("calcAdd").onclick=e=>{const[f,v]=calc();add(f,v,e.currentTarget,"Pedido de la previa agregado 🎉",true)};
+calc();
+
+/* Aparición al scrollear (visible por defecto) */
+if("IntersectionObserver" in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px"});
+  document.querySelectorAll(".reveal").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el)}});
+}
+render();
+
+/* ============ SONIDOS ============ */
+/* Cadena suave: todo pasa por un filtro que saca lo chillón, un compresor y un poco de reverb corta */
+let _out=null;
+function OUT(a){if(_out)return _out;
+  const g=a.createGain();g.gain.value=.2;
+  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;lp.Q.value=.4;
+  const comp=a.createDynamicsCompressor();comp.threshold.value=-22;comp.knee.value=18;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.2;
+  const conv=a.createConvolver();const len=a.sampleRate*.9,ir=a.createBuffer(2,len,a.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  conv.buffer=ir;const wet=a.createGain();wet.gain.value=.18;
+  g.connect(lp);lp.connect(comp);lp.connect(conv);conv.connect(wet).connect(comp);comp.connect(a.destination);
+  _out=g;return g}
+const SFX=(()=>{
+  function ctx(){if(!soundOn)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+  let nb=null,cb=null;
+  function noise(a){if(!nb){nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb}
+  function crack(a){if(!cb){cb=a.createBuffer(1,a.sampleRate*3,a.sampleRate);const d=cb.getChannelData(0);let e=0;for(let i=0;i<d.length;i++){if(Math.random()<.003)e=.3+Math.random()*.7;e*=.99;d[i]=(Math.random()*2-1)*e}}return cb}
+  function loop(a,buf){const s=a.createBufferSource();s.buffer=buf;s.loop=true;return s}
+  function tone(a,f,t,dur,vol,type="sine"){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(OUT(a));o.start(t);o.stop(t+dur+.05);return o}
+  function fizz(dur=1,vol=.22){const a=ctx();if(!a)return;const t=a.currentTime;const s=a.createBufferSource();s.buffer=crack(a);const hp=a.createBiquadFilter();hp.type="bandpass";hp.Q.value=.7;hp.frequency.value=3000;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(hp).connect(g).connect(OUT(a));s.start(t,Math.random()*1.5);s.stop(t+dur)}
+  function pour(kind){const a=ctx();if(!a)return()=>{};const t=a.currentTime,cola=kind==="cola";
+    const s=loop(a,noise(a));const bp=a.createBiquadFilter();bp.type="bandpass";bp.Q.value=cola?1.4:3.5;bp.frequency.value=cola?950:480;
+    const lfo=a.createOscillator();lfo.type="triangle";lfo.frequency.value=cola?11:6.5;const lg=a.createGain();lg.gain.value=cola?420:260;lfo.connect(lg).connect(bp.frequency);
+    const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cola?.12:.17,t+.18);s.connect(bp).connect(g).connect(OUT(a));s.start();lfo.start();
+    let fz=null;if(cola){fz=loop(a,crack(a));const hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.value=2600;const fg=a.createGain();fg.gain.value=.22;fz.connect(hp).connect(fg).connect(OUT(a));fz.start()}
+    let glug=setInterval(()=>{if(!cola){const t3=a.currentTime,o=a.createOscillator(),gg=a.createGain();o.frequency.setValueAtTime(140+Math.random()*60,t3);o.frequency.exponentialRampToValueAtTime(260+Math.random()*80,t3+.12);gg.gain.setValueAtTime(0,t3);gg.gain.linearRampToValueAtTime(.09,t3+.02);gg.gain.exponentialRampToValueAtTime(.0001,t3+.16);o.connect(gg).connect(OUT(a));o.start(t3);o.stop(t3+.2)}},260+Math.random()*80);
+    return()=>{clearInterval(glug);const t2=a.currentTime;g.gain.cancelScheduledValues(t2);g.gain.setValueAtTime(g.gain.value,t2);g.gain.linearRampToValueAtTime(0,t2+.12);s.stop(t2+.15);lfo.stop(t2+.15);if(fz)fz.stop(t2+.15);if(cola)fizz(1.6)}}
+  function ice(t,vol=1){const a=ctx();if(!a)return;t=t||a.currentTime;const b=1500+Math.random()*500;[1,1.51,2.27].forEach((m,i)=>tone(a,b*m,t+i*.003,.22+Math.random()*.15,.05*vol/(i+1.3)))}
+  function stir(dur=1.8){const a=ctx();if(!a)return;const t=a.currentTime;
+    const s=a.createBufferSource();s.buffer=noise(a);const bp=a.createBiquadFilter();bp.type="bandpass";bp.Q.value=2.2;const g=a.createGain();g.gain.setValueAtTime(0,t);
+    const n=7;for(let i=0;i<n;i++){const ti=t+i*dur/n,h=dur/n/2;bp.frequency.setValueAtTime(300,ti);bp.frequency.linearRampToValueAtTime(1000,ti+h);bp.frequency.linearRampToValueAtTime(300,ti+2*h);g.gain.linearRampToValueAtTime(.07,ti+h);g.gain.linearRampToValueAtTime(.015,ti+2*h)}
+    g.gain.linearRampToValueAtTime(0,t+dur+.05);s.connect(bp).connect(g).connect(OUT(a));s.start(t);s.stop(t+dur+.1);
+    for(let i=0;i<9;i++)ice(t+(i+Math.random()*.5)*dur/9,.35+Math.random()*.4);fizz(dur+.6,.1)}
+  function psst(){const a=ctx();if(!a)return;const t=a.currentTime;const s=a.createBufferSource();s.buffer=noise(a);const hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.setValueAtTime(900,t);hp.frequency.linearRampToValueAtTime(3500,t+.35);const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.5);s.connect(hp).connect(g).connect(OUT(a));s.start(t);s.stop(t+.55);tone(a,110,t,.1,.12,"sine");setTimeout(()=>fizz(1.4),280)}
+  function cork(){const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(720,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(OUT(a));o.start(t);o.stop(t+.15)}
+  function chin(){const a=ctx();if(!a)return;const t=a.currentTime;[[1320,0],[1980,0],[2640,0],[1480,.16],[2220,.16]].forEach(([f,d],i)=>tone(a,f,t+d,1.6,i%3===0?.05:.025,"sine"))}
+  function sad(){const a=ctx();if(!a)return;const t=a.currentTime;[392,370,349,330].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;o.type="triangle";const ti=t+i*.36,last=i===3;o.frequency.setValueAtTime(f,ti);if(last){const v=a.createOscillator(),vg=a.createGain();v.frequency.value=6;vg.gain.value=6;v.connect(vg).connect(o.frequency);v.start(ti);v.stop(ti+1.1)}g.gain.setValueAtTime(0,ti);g.gain.linearRampToValueAtTime(.06,ti+.05);g.gain.linearRampToValueAtTime(0,ti+(last?1:.32));o.connect(lp).connect(g).connect(OUT(a));o.start(ti);o.stop(ti+1.1)})}
+  function fanfare(){const a=ctx();if(!a)return;const t=a.currentTime;[523,659,784,1047,784,1047].forEach((f,i)=>{tone(a,f,t+i*.11,i>3?.9:.35,.05,"sine");tone(a,f*2,t+i*.11,.25,.012,"sine")})}
+  function tick(){const a=ctx();if(!a)return;tone(a,1100+Math.random()*80,a.currentTime,.05,.03,"sine")}
+  function pop(){const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(980,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(OUT(a));o.start(t);o.stop(t+.14)}
+  function splash(){const a=ctx();if(!a)return;const t=a.currentTime;const s=a.createBufferSource();s.buffer=noise(a);const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(1800,t);lp.frequency.exponentialRampToValueAtTime(250,t+.6);const g=a.createGain();g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(lp).connect(g).connect(OUT(a));s.start(t);s.stop(t+.75)}
+  return{pour,fizz,ice,stir,psst,cork,chin,sad,fanfare,tick,pop,splash};
+})();
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* Links internos: en el celu el visor no siempre sigue los #, así que bajamos a mano */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);const t=id&&document.getElementById(id);if(!t)return;
+  e.preventDefault();const top=t.getBoundingClientRect().top+scrollY-(id==="inicio"?0:70);
+  try{window.scrollTo({top,behavior:reduce?"auto":"smooth"})}catch(_){window.scrollTo(0,top)}
+  setTimeout(()=>{if(Math.abs(t.getBoundingClientRect().top-(id==="inicio"?0:70))>120)t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},500)});
+
+/* Sonidos suaves: sin ruido ni chisporroteo, solo burbujitas y tintineos bajitos */
+(function(){
+  const c=()=>{if(!soundOn)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
+  function bubble(a,t,base,vol){const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.8,t+.06);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.1);o.connect(g).connect(OUT(a));o.start(t);o.stop(t+.12)}
+  SFX.fizz=(dur=1,vol=1)=>{const a=c();if(!a)return;const t=a.currentTime;const n=Math.round(dur*6);for(let i=0;i<n;i++)bubble(a,t+Math.random()*dur,900+Math.random()*600,.01*vol)};
+  SFX.pour=kind=>{const a=c();if(!a)return()=>{};const cola=kind==="cola";let on=true;
+    (function next(){if(!on)return;bubble(a,a.currentTime,cola?520+Math.random()*260:220+Math.random()*80,cola?.022:.035);setTimeout(next,cola?110+Math.random()*80:190+Math.random()*90)})();
+    return()=>{on=false;if(cola)SFX.fizz(1,.8)}};
+  SFX.stir=(dur=1.6)=>{const a=c();if(!a)return;const t=a.currentTime;for(let i=0;i<6;i++)SFX.ice(t+(i+Math.random()*.4)*dur/6,.3+Math.random()*.2)};
+  SFX.psst=()=>{const a=c();if(!a)return;bubble(a,a.currentTime,300,.04);SFX.fizz(.8,.7)};
+  SFX.splash=()=>{const a=c();if(!a)return;const t=a.currentTime;for(let i=0;i<5;i++)bubble(a,t+i*.05,180+Math.random()*100,.03)};
+})();
+
+/* Sonidos en lo que ya existía */
+$("stir").onclick=()=>{const g=$("glassWrap");g.classList.remove("stirring");void g.offsetWidth;g.classList.add("stirring");
+  const p=+mix.value;document.querySelector("#mixed stop:first-child").setAttribute("stop-color",`hsl(22,70%,${Math.max(8,(90-p*.9)*.32)}%)`);
+  const m=$("mxMixed");m.style.transition="opacity 1.4s";m.setAttribute("opacity","1");mixed=true;SFX.stir();
+  toast(pick(["Revolviendo con el cuchillo, como manda la tradición 🔪","Ni una cuchara limpia había 🥄","Revolvé hasta que suene el hielo 🧊"]))};
+$("order").addEventListener("click",()=>SFX.chin());
+document.querySelectorAll(".prod .stage").forEach(st=>{st.style.cursor="pointer";st.title="Tocá la botella";
+  st.addEventListener("click",e=>{const fer=st.closest(".prod").classList.contains("f");
+    if(fer){SFX.cork();setTimeout(()=>{const stop=SFX.pour("fernet");setTimeout(stop,700)},120)}else{for(let i=0;i<5;i++)SFX.ice((AC?AC.currentTime:0)+i*.07,.9)}
+    burst(e.clientX,e.clientY,18);
+    toast(fer?pick(["Glu glu glu… 🟤","El sonido más lindo del mundo","Abriendo la previa 🔓"]):pick(["Bien frío, como el ex 🥶","Cling cling 🧊","Vodka: el que nunca dice que no"]))})});
+$("inicio").querySelector(".hero-glass").style.cursor="pointer";
+$("inicio").querySelector(".hero-glass").addEventListener("click",e=>{SFX.stir(1.2);burst(e.clientX,e.clientY,16);toast(pick(["Revolviendo con el dedo, como corresponde ☝️","Ese vaso no se toca, es mío","Fondo blanco no, que es temprano"]))});
+
+/* Mensajes graciosos al agregar */
+const FUNNY=["Buena elección. Tu hígado opina distinto.","La previa te lo agradece 🙌","Anotado. ¿Y el hielo quién lo trae?","Ya sos el ídolo de la juntada 👑","Eso. Que no se corte.","Mañana arrancás el gym, tranqui"];
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{setTimeout(()=>toast(pick(FUNNY)),2000)}));
+
+/* ============ DESAFÍO 30/70 ============ */
+(function(){
+  const GT=40,GB=289,GH=GB-GT;const G={f:0,c:0,foam:0,over:false,kind:null,stop:null,colaFirst:false,done:false};
+  const el=id=>$(id);
+  try{const b=store.get("bc-best");if(b)el("gBest").textContent=b}catch(e){}
+  function draw(){
+    const tot=Math.min(G.f+G.c,104);const fh=GH*Math.min(G.f,104)/100;const topY=GB-GH*tot/100;
+    el("gFernet").setAttribute("y",GB-fh);el("gFernet").setAttribute("height",fh+12);
+    el("gCola").setAttribute("y",topY);el("gCola").setAttribute("height",Math.max(0,GB-topY+12));
+    const fy=Math.max(GT-6,topY-G.foam);el("gFoam").setAttribute("y",fy);el("gFoam").setAttribute("height",tot>0?G.foam+2:0);
+    el("gMixed").setAttribute("y",topY);el("gMixed").setAttribute("height",GB-topY+12);
+    const s=el("gStream");if(G.kind){s.setAttribute("height",Math.max(0,fy+40));s.setAttribute("fill",G.kind==="fernet"?"#2a1408":"#6a2e0e")}else s.setAttribute("height",0);
+    el("gF").textContent=Math.round(G.f)+"%";el("gC").textContent=Math.round(G.c)+"%";
+  }
+  function frame(){if(!G.kind)return;
+    if(G.kind==="fernet")G.f+=.55;else{G.c+=.6;G.foam=Math.min(24,G.foam+.5)}
+    if(G.f+G.c>=101){overflow();return}
+    draw();requestAnimationFrame(frame)}
+  function decay(){if(!G.kind&&G.foam>3){G.foam-=.15;draw()}requestAnimationFrame(decay)}decay();
+  function locked(){return store.get("bc-tried")==="1"&&G.f===0&&G.c===0}
+  function showLocked(){el("pourF").disabled=el("pourC").disabled=true;el("gScore").hidden=false;el("gPts").innerHTML=`🔒`;
+    el("gMsg").textContent="Ya usaste tu intento para este pedido.";el("gSub").textContent="Mandá tu pedido por WhatsApp y se te habilita otro intento."}
+  function start(kind){if(G.over||G.done||G.kind)return;if(locked()){showLocked();return}
+    if(G.f===0&&G.c===0)store.set("bc-tried","1");if(kind==="cola"&&G.f===0)G.colaFirst=true;G.kind=kind;G.stop=SFX.pour(kind);el(kind==="fernet"?"pourF":"pourC").classList.add("holding");requestAnimationFrame(frame)}
+  function stop(){if(!G.kind)return;el("pourF").classList.remove("holding");el("pourC").classList.remove("holding");G.kind=null;if(G.stop)G.stop();G.stop=null;draw()}
+  function overflow(){stop();G.over=true;G.foam=26;draw();el("gSpill").style.transition="opacity .3s";el("gSpill").setAttribute("opacity","1");
+    const gl=el("gGlass");gl.classList.remove("shake");void gl.offsetWidth;gl.classList.add("shake");SFX.splash();toast("¡Se rebalsó! Traigan un trapo 🧻");setTimeout(evaluate,700)}
+  function evaluate(){
+    stop();if(G.done)return;const tot=G.f+G.c;
+    if(tot<5){toast("Primero serví algo, crack 😅");return}
+    G.done=true;el("pourF").disabled=el("pourC").disabled=true;
+    const r=G.f/tot*100;let pts=100-Math.abs(r-30)*2.4;if(tot<88)pts-=(88-tot)*1.4;if(G.over)pts-=25;pts=Math.max(0,Math.min(99,Math.round(pts)));
+    /* 100 perfecto: 30/70 con margen de 0,25 puntos, vaso entre 98% y 100%, sin rebalsar */
+    const perfect=!G.over&&tot>=98&&Math.abs(r-30)<=.25;if(perfect)pts=100;
+    document.querySelector("#mixed stop:first-child").setAttribute("stop-color",`hsl(22,70%,${Math.max(8,(90-r*.9)*.32)}%)`);
+    el("gMixed").style.transition="opacity 1.2s";el("gMixed").setAttribute("opacity","1");
+    let msg,sub;
+    if(G.over){msg="Lo rebalsaste. Clásico.";sub="Puntos menos por enchastrar la mesa."}
+    else if(tot<55){msg="¿Eso es un vaso o una muestra gratis?";sub="Llenalo, que no se paga por centímetro."}
+    else if(r>60){msg="Eso es fernet con miedo a la coca 💀";sub="Mañana vas a odiarte."}
+    else if(r<12){msg="Coca con olor a fernet 🤡";sub="Tu abuela lo sirve más cargado."}
+    else if(perfect){msg="¡100 PERFECTO! Ganaste $3.000 de descuento 🏆";sub="Increíble. Ya lo agregamos a tu pedido."}
+    else if(pts>=95){msg="¡Casi! Te faltó un pelito para el 100 😱";sub="Así de cerca estuvieron los $3.000."}
+    else if(pts>=90){msg="Bartender de previa certificado 🏆";sub="Desde hoy servís vos en todas las juntadas."}
+    else if(pts>=75){msg="Muy bien. Te dejamos servir.";sub="Un poquito más de práctica y sos leyenda."}
+    else if(pts>=50){msg="Pasable. Nadie se queja… en voz alta.";sub="Se toma igual, eso es lo importante."}
+    else {msg="Te sacamos la botella.";sub="Servimos nosotros, gracias."}
+    sub+=` Quedó ${Math.round(r)}/${Math.round(100-r)}.`;if(G.colaFirst&&!G.over)sub+=" ¿Coca primero? Sos de otro planeta.";
+    el("gScore").hidden=false;el("gMsg").textContent=msg;el("gSub").textContent=sub;
+    let n=0;const iv=setInterval(()=>{n=Math.min(pts,n+3);el("gPts").innerHTML=`${n}<small>/100</small>`;if(n>=pts)clearInterval(iv)},25);
+    SFX.stir(1);
+    setTimeout(()=>{if(pts>=80){SFX.fanfare();const r2=el("gGlass").getBoundingClientRect();burst(r2.left+r2.width/2,r2.top+r2.height/3,70)}else if(pts<40)SFX.sad()},1100);
+    const best=+(store.get("bc-best")||0);if(pts>best){store.set("bc-best",pts);el("gBest").textContent=pts}
+    if(perfect){if(!PRIZE){PRIZE="BC-"+Math.random().toString(36).slice(2,6).toUpperCase()+String(Date.now()%1000).padStart(3,"0");store.set("bc-prize",PRIZE)}
+      el("gSub").textContent+=` Tu código: ${PRIZE}. El descuento se aplica una vez por pedido.`;render();setTimeout(()=>{burst(innerWidth/2,innerHeight/2,120);toast("🏆 $3.000 de descuento agregados al pedido")},1300)}
+  }
+  window.unlockGame=()=>{store.set("bc-tried","0");if(G.f===0&&G.c===0){el("pourF").disabled=el("pourC").disabled=false;el("gScore").hidden=true}};
+  function reset(){if(store.get("bc-tried")==="1"){stop();Object.assign(G,{f:0,c:0,foam:0,over:false,colaFirst:false,done:false});el("gSpill").setAttribute("opacity","0");el("gMixed").setAttribute("opacity","0");draw();showLocked();toast("Un solo intento por pedido 😉");return}
+    stop();Object.assign(G,{f:0,c:0,foam:0,over:false,colaFirst:false,done:false});el("pourF").disabled=el("pourC").disabled=false;
+    el("gSpill").setAttribute("opacity","0");el("gMixed").setAttribute("opacity","0");el("gMixed").style.transition="none";el("gScore").hidden=true;SFX.ice();draw()}
+  [["pourF","fernet"],["pourC","cola"]].forEach(([id,k])=>{const b=el(id);
+    b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}start(k)});
+    ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,stop));
+    b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();start(k)}});
+    b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stop()});
+    b.addEventListener("contextmenu",e=>e.preventDefault())});
+  el("gEval").onclick=evaluate;el("gReset").onclick=reset;draw();if(store.get("bc-tried")==="1")showLocked();
+})();
+
+/* ============ SORPRESA: hielo secreto ============ */
+(function(){let n=0,tm;document.querySelector(".logo .cube").addEventListener("click",e=>{e.preventDefault();n++;SFX.ice();clearTimeout(tm);tm=setTimeout(()=>n=0,1500);
+  if(n>=5){n=0;for(let i=0;i<8;i++)setTimeout(()=>{burst(Math.random()*innerWidth,-10,30);SFX.ice()},i*120);toast("Encontraste el hielo secreto 🧊 Sos un crack")}})})();
+</script>
+
+</body>
+</html>
