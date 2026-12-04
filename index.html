@@ -124,7 +124,11 @@ section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .prod.v .stage svg.bottle{animation-delay:-3s}
 .prod .glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(55px);opacity:.55}
 .prod.f .glow{background:#ff8a3d}
-.prod.v .glow{background:#8fe3f0}
+.prod.v .glow{background:var(--vglow,#8fe3f0);transition:background .4s}
+.flavors{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.flavors button{border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:var(--fg);border-radius:999px;padding:.5rem .85rem;font-weight:700;font-size:.85rem;cursor:pointer;transition:.15s}
+.flavors button:hover{border-color:var(--ice)}
+.flavors button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .prod .cubes{position:absolute;inset:0;pointer-events:none}
 .prod .cubes span{position:absolute;width:42px;height:42px;border-radius:10px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(143,227,240,.25));border:1.5px solid rgba(255,255,255,.55);box-shadow:inset -4px -4px 0 rgba(0,0,0,.08);animation:float 7s ease-in-out infinite}
 .prod .cubes span:nth-child(1){left:12%;bottom:14%;transform:rotate(-18deg)}
@@ -493,8 +497,15 @@ footer strong{color:var(--fg)}
       <span class="badge">❄️ Rinde más</span>
       <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><svg class="bottle" viewBox="0 0 120 320" role="img" aria-label="Botella de vodka Smirnoff"><use href="#b-vodka"/></svg></div>
       <h3>Vodka Smirnoff</h3>
-      <p class="sub">Limpio y versátil. Con jugo, energizante o en lo que se te ocurra a las 2 AM.</p>
-      <div class="notes"><span>❄️ Suave</span><span>🍊 Con jugo</span><span>⚡ Con energizante</span><span>🍹 Para tragos</span></div>
+      <p class="sub" id="vSub">Limpio y versátil. Con jugo, energizante o en lo que se te ocurra a las 2 AM.</p>
+      <p class="q" style="margin-top:1rem">Elegí el sabor</p>
+      <div class="flavors" role="group" aria-label="Sabor del vodka">
+        <button type="button" data-flavor="vodka" aria-pressed="true">❄️ Original</button>
+        <button type="button" data-flavor="v_spicy" aria-pressed="false">🌶️ Spicy</button>
+        <button type="button" data-flavor="v_watermelon" aria-pressed="false">🍉 Watermelon</button>
+        <button type="button" data-flavor="v_raspberry" aria-pressed="false">🍓 Raspberry</button>
+        <button type="button" data-flavor="v_tropical" aria-pressed="false">🍍 Tropical Fruits</button>
+      </div>
       <div class="buy">
         <div class="price">$10.000<small>por botella</small></div>
         <div class="buyctl">
@@ -707,7 +718,11 @@ footer strong{color:var(--fg)}
 const WHATSAPP = "5491134416954";
 const P = {
   fernet:{name:"Fernet Branca 750 ml",price:20000,sym:"b-fernet",bg:"linear-gradient(155deg,#4a2a12,#160d07)",yield:5},
-  vodka:{name:"Vodka Smirnoff",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#1d5866,#0c2128)",yield:7}
+  vodka:{name:"Vodka Smirnoff",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#1d5866,#0c2128)",yield:7,glow:"#8fe3f0",sub:"Limpio y versátil. Con jugo, energizante o en lo que se te ocurra a las 2 AM."},
+  v_spicy:{name:"Vodka Smirnoff Spicy",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#a3201a,#3a0b08)",yield:7,glow:"#ff4d2e",sub:"Con un toque picante que se siente al final. Para los que se animan."},
+  v_watermelon:{name:"Vodka Smirnoff Watermelon",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#e0456b,#2f6b2a)",yield:7,glow:"#ff5c86",sub:"Sabor sandía, fresco y dulce. Va bárbaro con limonada o soda."},
+  v_raspberry:{name:"Vodka Smirnoff Raspberry",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#b3175a,#3d0820)",yield:7,glow:"#e0347a",sub:"Sabor frambuesa. Rico con tónica, con jugo o solo con hielo."},
+  v_tropical:{name:"Vodka Smirnoff Tropical Fruits",price:10000,sym:"b-vodka",bg:"linear-gradient(155deg,#f29a1f,#7a3a06)",yield:7,glow:"#ffb547",sub:"Sabor a frutas tropicales. Ideal con jugo de naranja o con soda."}
 };
 const COMBOS=[
   {name:"Dúo previa",f:1,v:1,text:"1 fernet + 1 vodka. Para que nadie se quede sin lo suyo."},
@@ -716,7 +731,9 @@ const COMBOS=[
   {name:"Trío vodka",f:0,v:3,text:"3 vodkas. Ideal para tragos y jarras compartidas."},
   {name:"La fiesta",f:5,v:4,text:"5 fernets + 4 vodkas. Para la casa llena.",hot:true}
 ];
-const cart={fernet:0,vodka:0}, sel={fernet:1,vodka:1};
+const cart={fernet:0,vodka:0,v_spicy:0,v_watermelon:0,v_raspberry:0,v_tropical:0}, sel={fernet:1,vodka:1};
+let flavor="vodka";
+const vodkaTotal=()=>Object.keys(cart).filter(k=>k!=="fernet").reduce((s,k)=>s+cart[k],0);
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+n.toLocaleString("es-AR");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -807,8 +824,8 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio||1
 
 /* Carrito */
 let lastMsg="";
-const count=()=>cart.fernet+cart.vodka;
-const total=()=>cart.fernet*P.fernet.price+cart.vodka*P.vodka.price;
+const count=()=>Object.values(cart).reduce((s,n)=>s+n,0);
+const total=()=>Object.keys(cart).reduce((s,k)=>s+cart[k]*P[k].price,0);
 const servings=(f,v)=>f*P.fernet.yield+v*P.vodka.yield;
 const peopleFor=(f,v)=>Math.floor(servings(f,v)/4);
 let PRIZE=store.get("bc-prize")||null;const PRIZE_AMT=3000;
@@ -828,8 +845,8 @@ function render(){
   /* Medidor */
   const M=$("meter");
   if(!n){M.hidden=true}else{M.hidden=false;
-    const ppl=peopleFor(cart.fernet,cart.vodka);const goal=Math.max(10,Math.ceil((ppl+1)/10)*10);
-    const nf=peopleFor(cart.fernet+1,cart.vodka);
+    const ppl=peopleFor(cart.fernet,vodkaTotal());const goal=Math.max(10,Math.ceil((ppl+1)/10)*10);
+    const nf=peopleFor(cart.fernet+1,vodkaTotal());
     M.innerHTML=`<div class="top-row"><span>Alcanza para</span><b>~${ppl} persona${ppl===1?"":"s"}</b></div>
       <div class="bar"><i style="width:${Math.min(100,ppl/goal*100)}%"></i></div>
       <div class="nudge"><span>Con 1 fernet más: ~${nf} personas</span><button class="btn btn-light" data-nudge>+1 fernet</button></div>`}
@@ -861,12 +878,17 @@ function fly(from){
       setTimeout(()=>f.remove(),1100)}}
   setTimeout(()=>{btn.classList.remove("bump");void btn.offsetWidth;btn.classList.add("bump");clink()},650);
 }
-function add(f,v,el,msg,big){cart.fernet+=f;cart.vodka+=v;render();fly(el);toast(msg||"¡Agregado al pedido! 🧊");
+function add(f,v,el,msg,big,vk="vodka"){cart.fernet+=f;cart[vk]+=v;render();fly(el);toast(msg||"¡Agregado al pedido! 🧊");
   if(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,big?50:22)}
   if(el&&el.classList.contains("btn")){const old=el.textContent;el.classList.add("done");el.textContent="✓ Listo";setTimeout(()=>{el.classList.remove("done");el.textContent=old},1200)}}
 
 document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.step;sel[k]=Math.max(1,Math.min(24,sel[k]+ +b.dataset.d));$("sel-"+k).textContent=sel[k];clink(.9)}));
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.add;add(k==="fernet"?sel[k]:0,k==="vodka"?sel[k]:0,b,`+${sel[k]} ${k} al pedido 🧊`)}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.add;
+  if(k==="fernet")add(sel.fernet,0,b,`+${sel.fernet} Fernet Branca al pedido 🧊`);
+  else add(0,sel.vodka,b,`+${sel.vodka} ${P[flavor].name.replace("Vodka ","")} al pedido 🧊`,false,flavor)}));
+document.querySelectorAll("[data-flavor]").forEach(b=>b.addEventListener("click",()=>{flavor=b.dataset.flavor;
+  document.querySelectorAll("[data-flavor]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  $("vSub").textContent=P[flavor].sub;const card=b.closest(".prod");card.style.setProperty("--vglow",P[flavor].glow);card.style.background=P[flavor].bg.replace("155deg","160deg").replace(")",",#0b1814 100%)")}));
 
 /* Combos */
 const bottleSvg=s=>`<svg viewBox="0 0 120 320" aria-hidden="true"><use href="#${s}"/></svg>`;
