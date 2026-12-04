@@ -253,7 +253,15 @@ footer strong{color:var(--fg)}
 .drawer.open{transform:none}
 .drawer header{display:flex;justify-content:space-between;align-items:center}
 .drawer h2{font-size:1.4rem}
-.lines{flex:1;overflow:auto;margin-top:1.2rem;display:grid;align-content:start;gap:.8rem}
+.drawer{overflow-y:auto;overscroll-behavior:contain}
+.lines{flex:1 0 auto;margin:1.2rem 0;display:grid;align-content:start;gap:.8rem}
+.ship{display:grid;gap:.6rem}
+.ship label{display:grid;gap:.3rem;font-weight:800;font-size:.85rem}
+.ship input,.ship select{width:100%;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:.75rem .9rem;font:inherit;font-weight:500;font-size:16px;color-scheme:dark}
+.ship input:focus,.ship select:focus{outline:none;border-color:var(--ice)}
+.ship .bad{border-color:var(--hot);animation:shake .35s}
+.ship .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.7rem;animation:slide .3s}
 @keyframes slide{from{opacity:0;transform:translateX(20px)}}
 .line .th{width:56px;height:56px;border-radius:14px;display:grid;place-items:center}
@@ -705,6 +713,13 @@ footer strong{color:var(--fg)}
   <div class="lines" id="lines"></div>
   <div class="sum">
     <div class="meter" id="meter"></div>
+    <div class="ship" id="ship">
+      <label>📍 Dirección de entrega<input id="shipDir" type="text" autocomplete="street-address" placeholder="Calle, número, piso/depto, barrio"></label>
+      <div class="two">
+        <label>📅 Día<input id="shipDay" type="date"></label>
+        <label>🕒 Horario<select id="shipTime"><option value="">Cuando sea</option><option>Mañana (9 a 13 h)</option><option>Tarde (13 a 18 h)</option><option>Noche (18 a 22 h)</option></select></label>
+      </div>
+    </div>
     <div class="tot"><span>Total</span><b id="drawerTotal">$0</b></div>
     <a class="btn btn-hot" id="order" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp 💬</a>
     <button class="btn btn-ghost" id="copyOrder" hidden>📋 Copiar pedido</button>
@@ -855,7 +870,9 @@ function render(){
   const a=$("order");
   if(n){const lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`• ${cart[k]} x ${P[k].name} (${fmt(P[k].price*cart[k])})`);
     if(disc)lines.push(`🏆 Premio desafío 30/70: -${fmt(disc)} (código ${PRIZE})`);
-    const msg=`¡Hola Bajo Cero! 🧊 Quiero hacer este pedido:\n${lines.join("\n")}\n\nTotal: ${fmt(t)}`;
+    const dir=$("shipDir").value.trim(),day=$("shipDay").value,hr=$("shipTime").value;
+    const dd=day?new Date(day+"T12:00"):null,dayTxt=dd?`${dd.toLocaleDateString("es-AR",{weekday:"long"})} ${dd.getDate()}/${dd.getMonth()+1}`:"";
+    const msg=`¡Hola Bajo Cero! 🧊 Quiero hacer este pedido:\n${lines.join("\n")}\n\nTotal: ${fmt(t)}\n\n📍 Dirección: ${dir||"(falta)"}\n📅 Día: ${dayTxt||"(falta)"}${hr?`\n🕒 Horario: ${hr}`:""}`;
     lastMsg=msg;a.href=`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(msg)}`;a.setAttribute("aria-disabled","false");$("copyOrder").hidden=false}
   else{lastMsg="";a.href="#";a.setAttribute("aria-disabled","true");$("copyOrder").hidden=true}
 }
@@ -865,6 +882,20 @@ $("meter").addEventListener("click",e=>{const b=e.target.closest("[data-nudge]")
 $("copyOrder").addEventListener("click",()=>{const box=$("copyBox");const done=()=>toast("Pedido copiado. Pegalo en WhatsApp 📋");
   const fallback=()=>{box.hidden=false;box.value=lastMsg;box.focus();box.select();toast("Mantené apretado el texto y tocá Copiar")};
   try{navigator.clipboard.writeText(lastMsg).then(done,fallback)}catch(e){fallback()}});
+/* Dirección y día de entrega: obligatorios para pedir */
+(()=>{const d=new Date(),iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  $("shipDay").min=iso(d);
+  ["shipDir","shipDay","shipTime"].forEach(id=>$(id).addEventListener("input",()=>$(id).classList.remove("bad")));
+  $("shipDay").addEventListener("change",()=>$("shipDay").classList.remove("bad"));
+  const check=e=>{if(!count())return;const miss=[];
+    if($("shipDir").value.trim().length<4)miss.push("shipDir");
+    if(!$("shipDay").value||$("shipDay").value<$("shipDay").min)miss.push("shipDay");
+    if(miss.length){e.preventDefault();e.stopImmediatePropagation();
+      miss.forEach(id=>{const el=$(id);el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad")});
+      $(miss[0]).scrollIntoView({block:"center",behavior:"smooth"});$(miss[0]).focus({preventScroll:true});
+      toast(miss.length>1?"Poné la dirección y el día de entrega 📍":miss[0]==="shipDir"?"Falta la dirección de entrega 📍":"Elegí qué día lo querés 📅")}else render()};
+  $("order").addEventListener("click",check,true);$("copyOrder").addEventListener("click",check,true);
+})();
 $("order").addEventListener("click",()=>{if(!count())return;
   /* Pedido mandado: se usa el premio y se habilita un nuevo intento del desafío */
   setTimeout(()=>{if(PRIZE){PRIZE=null;try{localStorage.removeItem("bc-prize")}catch(e){}}if(window.unlockGame)window.unlockGame();render()},800)});
