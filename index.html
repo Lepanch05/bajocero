@@ -208,7 +208,8 @@ section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .combo:hover .art img:nth-child(even){transform:rotate(6deg) translateY(-4px)}
 .combo h3{font-size:1.3rem}
 .combo p{color:var(--muted);font-size:.95rem}
-.combo .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:.6rem}
+.combo .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:auto;padding-top:.6rem}
+.combo .row .btn,.combo .row button{flex:1 0 auto}
 .combo .row strong{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
 .combo.hot{background:linear-gradient(165deg,#43190a,var(--card) 70%);border-color:#62301a}
 .combo .ribbon{position:absolute;top:14px;right:-34px;background:var(--hot);color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:.3rem 2.4rem;transform:rotate(35deg);text-transform:uppercase}
