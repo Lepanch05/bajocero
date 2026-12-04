@@ -204,8 +204,6 @@ section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .combo .art{position:relative;height:124px}
 .combo .art img{position:absolute;bottom:0;height:var(--h);width:auto;filter:drop-shadow(0 8px 7px rgba(0,0,0,.55));transition:transform .3s}
 .combo .art img.back{bottom:30px;filter:drop-shadow(0 8px 7px rgba(0,0,0,.55)) brightness(.82)}
-.combo .cnt{display:flex;gap:.4rem;flex-wrap:wrap}
-.combo .cnt span{font-size:.75rem;font-weight:800;border-radius:999px;padding:.2rem .6rem;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .combo:hover .art img:nth-child(odd){transform:rotate(-6deg) translateY(-4px)}
 .combo:hover .art img:nth-child(even){transform:rotate(6deg) translateY(-4px)}
 .combo h3{font-size:1.3rem}
@@ -897,7 +895,7 @@ document.querySelectorAll("[data-flavor]").forEach(b=>b.addEventListener("click"
 /* Combos */
 const bottleSvg=s=>`<img src="${s==="b-fernet"?"img/fernet-branca.png":"img/smirnoff.png"}" alt="">`;
 $("comboList").innerHTML=COMBOS.map((c,i)=>`<div class="combo reveal${c.hot?" hot":""}">${c.hot?'<span class="ribbon">Top</span>':""}
-  <div class="art" data-f="${c.f}" data-v="${c.v}"></div><div class="cnt">${c.f?`<span>${c.f} × Fernet</span>`:""}${c.v?`<span>${c.v} × Vodka</span>`:""}</div>
+  <div class="art" data-f="${c.f}" data-v="${c.v}"></div>
   <h3>${c.name}</h3><p>${c.text}</p>
   <div class="row"><strong>${fmt(c.f*P.fernet.price+c.v*P.vodka.price)}</strong><button class="btn ${c.hot?"btn-hot":"btn-light"}" data-combo="${i}">Sumar</button></div></div>`).join("");
 // arma las botellas de cada combo: todas visibles, en dos filas si son muchas
