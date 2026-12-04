@@ -120,8 +120,8 @@ section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .prod.f{background:linear-gradient(160deg,#33200f 0%,#170d06 55%,#0b1814 100%)}
 .prod.v{background:linear-gradient(160deg,#134250 0%,#0b232b 55%,#0b1814 100%)}
 .prod .stage{height:320px;display:grid;place-items:center;position:relative}
-.prod .stage svg.bottle{height:100%;width:auto;filter:drop-shadow(0 28px 22px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
-.prod.v .stage svg.bottle{animation-delay:-3s}
+.prod .stage .bottle{height:100%;width:auto;filter:drop-shadow(0 28px 22px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
+.prod.v .stage .bottle{animation-delay:-3s}
 .prod .glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(55px);opacity:.55}
 .prod.f .glow{background:#ff8a3d}
 .prod.v .glow{background:var(--vglow,#8fe3f0);transition:background .4s}
@@ -202,9 +202,9 @@ section{padding-block:5.5rem;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .combo{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0;overflow:hidden}
 .combo:hover{transform:translateY(-8px);border-color:var(--ice);box-shadow:0 24px 40px -20px rgba(143,227,240,.35)}
 .combo .art{height:110px;display:flex;align-items:end;justify-content:center;gap:2px}
-.combo .art svg{height:100%;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5));transition:transform .3s}
-.combo:hover .art svg:nth-child(odd){transform:rotate(-6deg) translateY(-4px)}
-.combo:hover .art svg:nth-child(even){transform:rotate(6deg) translateY(-4px)}
+.combo .art img{height:100%;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5));transition:transform .3s}
+.combo:hover .art img:nth-child(odd){transform:rotate(-6deg) translateY(-4px)}
+.combo:hover .art img:nth-child(even){transform:rotate(6deg) translateY(-4px)}
 .combo h3{font-size:1.3rem}
 .combo p{color:var(--muted);font-size:.95rem}
 .combo .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:.6rem}
@@ -255,7 +255,7 @@ footer strong{color:var(--fg)}
 .line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.7rem;animation:slide .3s}
 @keyframes slide{from{opacity:0;transform:translateX(20px)}}
 .line .th{width:56px;height:56px;border-radius:14px;display:grid;place-items:center}
-.line .th svg{height:48px;width:auto}
+.line .th img{height:50px;width:auto}
 .line .nm{font-weight:800}
 .line .pr{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .line .stepper button{width:34px;height:34px;font-size:1.1rem}
@@ -481,7 +481,7 @@ footer strong{color:var(--fg)}
   <div class="prods">
     <article class="prod f reveal" data-tilt>
       <span class="badge">🔥 El más pedido</span>
-      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><svg class="bottle" viewBox="0 0 120 320" role="img" aria-label="Botella de Fernet Branca"><use href="#b-fernet"/></svg></div>
+      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><img class="bottle" src="img/fernet-branca.png" alt="Botella de Fernet Branca" width="219" height="360"></div>
       <h3>Fernet Branca</h3>
       <p class="sub">Amargo, con cuerpo y el sabor de toda juntada. Con coca y mucho hielo no falla.</p>
       <div class="notes"><span>🌿 Hierbas</span><span>☕ Amargo</span><span>🥤 Ideal con cola</span><span>750 ml</span></div>
@@ -495,7 +495,7 @@ footer strong{color:var(--fg)}
     </article>
     <article class="prod v reveal" data-tilt>
       <span class="badge">❄️ Rinde más</span>
-      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><svg class="bottle" viewBox="0 0 120 320" role="img" aria-label="Botella de vodka Smirnoff"><use href="#b-vodka"/></svg></div>
+      <div class="stage"><div class="glow"></div><div class="cubes"><span></span><span></span><span></span></div><img class="bottle" src="img/smirnoff.png" alt="Botella de vodka Smirnoff" width="240" height="360"></div>
       <h3>Vodka Smirnoff</h3>
       <p class="sub" id="vSub">Limpio y versátil. Con jugo, energizante o en lo que se te ocurra a las 2 AM.</p>
       <p class="q" style="margin-top:1rem">Elegí el sabor</p>
@@ -640,8 +640,8 @@ footer strong{color:var(--fg)}
       <label class="toggle" for="spare"><span><strong>Sumar botellas de reserva</strong><br><span class="fine">Por si cae más gente. Nunca falta.</span></span><input type="checkbox" id="spare" checked></label>
     </div>
     <div class="panel result">
-      <div class="res-row"><svg class="mini" viewBox="0 0 120 320" aria-hidden="true"><use href="#b-fernet"/></svg><div><strong>Fernet</strong><div class="bars" id="barsF"></div></div><b id="rF">0</b></div>
-      <div class="res-row"><svg class="mini" viewBox="0 0 120 320" aria-hidden="true"><use href="#b-vodka"/></svg><div><strong>Vodka</strong><div class="bars" id="barsV"></div></div><b id="rV">0</b></div>
+      <div class="res-row"><img class="mini" src="img/fernet-branca.png" alt=""><div><strong>Fernet</strong><div class="bars" id="barsF"></div></div><b id="rF">0</b></div>
+      <div class="res-row"><img class="mini" src="img/smirnoff.png" alt=""><div><strong>Vodka</strong><div class="bars" id="barsV"></div></div><b id="rV">0</b></div>
       <div class="res-total">
         <div><span class="fine">Total sugerido</span><div class="price" id="rT">$0</div><span class="fine" id="rPer"></span></div>
         <button class="btn btn-hot" id="calcAdd">Sumar todo al pedido</button>
@@ -838,7 +838,7 @@ function render(){
   const L=$("lines");
   if(!n)L.innerHTML=`<div class="empty"><div class="em">🫗</div><p style="margin-top:.6rem">Tu pedido está vacío.<br>Sumá una botella para arrancar.</p></div>`;
   else L.innerHTML=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`
-    <div class="line"><div class="th" style="background:${P[k].bg}"><svg viewBox="0 0 120 320"><use href="#${P[k].sym}"/></svg></div>
+    <div class="line"><div class="th" style="background:${P[k].bg}"><img src="${P[k].sym==="b-fernet"?"img/fernet-branca.png":"img/smirnoff.png"}" alt=""></div>
     <div><div class="nm">${P[k].name}</div><div class="pr">${fmt(P[k].price)} c/u · ${fmt(P[k].price*cart[k])}</div></div>
     <div class="stepper"><button data-cart="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${cart[k]}</output><button data-cart="${k}" data-d="1" aria-label="Sumar uno">+</button></div></div>`).join("")
     +(disc?`<div class="line" style="border-color:var(--amber)"><div class="th" style="background:linear-gradient(140deg,var(--amber),var(--hot));font-size:1.6rem">🏆</div><div><div class="nm">Premio desafío 30/70</div><div class="pr">Código ${PRIZE}</div></div><b style="color:var(--amber);font-variant-numeric:tabular-nums">−${fmt(disc)}</b></div>`:"");
@@ -891,7 +891,7 @@ document.querySelectorAll("[data-flavor]").forEach(b=>b.addEventListener("click"
   $("vSub").textContent=P[flavor].sub;const card=b.closest(".prod");card.style.setProperty("--vglow",P[flavor].glow);card.style.background=P[flavor].bg.replace("155deg","160deg").replace(")",",#0b1814 100%)")}));
 
 /* Combos */
-const bottleSvg=s=>`<svg viewBox="0 0 120 320" aria-hidden="true"><use href="#${s}"/></svg>`;
+const bottleSvg=s=>`<img src="${s==="b-fernet"?"img/fernet-branca.png":"img/smirnoff.png"}" alt="">`;
 $("comboList").innerHTML=COMBOS.map((c,i)=>`<div class="combo reveal${c.hot?" hot":""}">${c.hot?'<span class="ribbon">Top</span>':""}
   <div class="art">${bottleSvg("b-fernet").repeat(Math.min(c.f,4))}${bottleSvg("b-vodka").repeat(Math.min(c.v,4))}</div>
   <h3>${c.name}</h3><p>${c.text}</p>
